@@ -1,4 +1,4 @@
-{
+var r3eData = {
 	"cars": {
 		"252": {
 			"Name": "Aquila CR1 Sports GT",
@@ -54267,6 +54267,21 @@
 							"Id": 13529
 						}
 					]
+				},
+				{
+					"Name": "#917",
+					"Team": 13430,
+					"Car": 12012,
+					"Id": 13535,
+					"Class": 12302,
+					"TeamName": "Up2race",
+					"drivers": [
+						{
+							"Forename": "Tim",
+							"Surname": "Heinemann",
+							"Id": 6818
+						}
+					]
 				}
 			]
 		},
@@ -63285,6 +63300,446 @@
 							"Forename": "Maik",
 							"Surname": "Draut",
 							"Id": 14043
+						}
+					]
+				}
+			]
+		},
+		"14155": {
+			"Name": "Katsura ST2000",
+			"BrandName": "Katsura",
+			"CarManufacturer": 13655,
+			"DefaultLivery": 14160,
+			"Id": 14155,
+			"Class": 1710,
+			"liveries": [
+				{
+					"Name": "#23",
+					"Team": 14167,
+					"Car": 14155,
+					"Id": 14160,
+					"Class": 1710,
+					"TeamName": "Vodafone Katsura Racing",
+					"drivers": [
+						{
+							"Forename": "Anthony",
+							"Surname": "Reid",
+							"Id": 13658
+						}
+					]
+				},
+				{
+					"Name": "#023",
+					"Team": 14176,
+					"Car": 14155,
+					"Id": 14168,
+					"Class": 1710,
+					"TeamName": "Katsura Racing",
+					"drivers": [
+						{
+							"Forename": "Roland",
+							"Surname": "Asch",
+							"Id": 7499
+						}
+					]
+				},
+				{
+					"Name": "#24",
+					"Team": 14167,
+					"Car": 14155,
+					"Id": 14169,
+					"Class": 1710,
+					"TeamName": "Vodafone Katsura Racing",
+					"drivers": [
+						{
+							"Forename": "Laurent",
+							"Surname": "Aïello",
+							"Id": 13318
+						}
+					]
+				},
+				{
+					"Name": "#4",
+					"Team": 14167,
+					"Car": 14155,
+					"Id": 14170,
+					"Class": 1710,
+					"TeamName": "Vodafone Katsura Racing",
+					"drivers": [
+						{
+							"Forename": "David",
+							"Surname": "Leslie",
+							"Id": 14172
+						}
+					]
+				},
+				{
+					"Name": "#77",
+					"Team": 14159,
+					"Car": 14155,
+					"Id": 14171,
+					"Class": 1710,
+					"TeamName": "Team Dynamics Max Power Racing",
+					"drivers": [
+						{
+							"Forename": "Matt",
+							"Surname": "Neal",
+							"Id": 14174
+						}
+					]
+				}
+			]
+		},
+		"14164": {
+			"Name": "Renault Clio Cup",
+			"BrandName": "Renault",
+			"CarManufacturer": 9466,
+			"DefaultLivery": 14242,
+			"Id": 14164,
+			"Class": 14240,
+			"liveries": [
+				{
+					"Name": "#11",
+					"Team": 14182,
+					"Car": 14164,
+					"Id": 14226,
+					"Class": 14240,
+					"TeamName": "Milan Compétition",
+					"drivers": [
+						{
+							"Forename": "Nikola",
+							"Surname": "Tošić",
+							"Id": 14198
+						}
+					]
+				},
+				{
+					"Name": "#15",
+					"Team": 14181,
+					"Car": 14164,
+					"Id": 14227,
+					"Class": 14240,
+					"TeamName": "GPA Racing",
+					"drivers": [
+						{
+							"Forename": "David",
+							"Surname": "Pouget",
+							"Id": 14200
+						}
+					]
+				},
+				{
+					"Name": "#151",
+					"Team": 14185,
+					"Car": 14164,
+					"Id": 14228,
+					"Class": 14240,
+					"TeamName": "Team Warm Up",
+					"drivers": [
+						{
+							"Forename": "Stéphane",
+							"Surname": "Eychénne",
+							"Id": 14222
+						}
+					]
+				},
+				{
+					"Name": "#17",
+					"Team": 14181,
+					"Car": 14164,
+					"Id": 14229,
+					"Class": 14240,
+					"TeamName": "GPA Racing",
+					"drivers": [
+						{
+							"Forename": "Nicky",
+							"Surname": "Taylor",
+							"Id": 14202
+						}
+					]
+				},
+				{
+					"Name": "#2",
+					"Team": 14177,
+					"Car": 14164,
+					"Id": 14230,
+					"Class": 14240,
+					"TeamName": "Rangoni Corse",
+					"drivers": [
+						{
+							"Forename": "Gaël",
+							"Surname": "Castelli",
+							"Id": 14186
+						}
+					]
+				},
+				{
+					"Name": "#23",
+					"Team": 14181,
+					"Car": 14164,
+					"Id": 14231,
+					"Class": 14240,
+					"TeamName": "GPA Racing",
+					"drivers": [
+						{
+							"Forename": "Alexandre",
+							"Surname": "Finkelstein",
+							"Id": 14206
+						}
+					]
+				},
+				{
+					"Name": "#33",
+					"Team": 14184,
+					"Car": 14164,
+					"Id": 14232,
+					"Class": 14240,
+					"TeamName": "GM Sport",
+					"drivers": [
+						{
+							"Forename": "Michel",
+							"Surname": "Faye",
+							"Id": 14208
+						}
+					]
+				},
+				{
+					"Name": "#43",
+					"Team": 14181,
+					"Car": 14164,
+					"Id": 14233,
+					"Class": 14240,
+					"TeamName": "GPA Racing",
+					"drivers": [
+						{
+							"Forename": "Damiano",
+							"Surname": "Puccetti",
+							"Id": 14210
+						}
+					]
+				},
+				{
+					"Name": "#54",
+					"Team": 14177,
+					"Car": 14164,
+					"Id": 14234,
+					"Class": 14240,
+					"TeamName": "Rangoni Corse",
+					"drivers": [
+						{
+							"Forename": "Louis",
+							"Surname": "Gehin",
+							"Id": 14212
+						}
+					]
+				},
+				{
+					"Name": "#55",
+					"Team": 14183,
+					"Car": 14164,
+					"Id": 14235,
+					"Class": 14240,
+					"TeamName": "Westbourne Motorsport",
+					"drivers": [
+						{
+							"Forename": "Ben",
+							"Surname": "Colburn",
+							"Id": 14214
+						}
+					]
+				},
+				{
+					"Name": "#67",
+					"Team": 14177,
+					"Car": 14164,
+					"Id": 14236,
+					"Class": 14240,
+					"TeamName": "Rangoni Corse",
+					"drivers": [
+						{
+							"Forename": "Umberto",
+							"Surname": "Ciato",
+							"Id": 14216
+						}
+					]
+				},
+				{
+					"Name": "#9",
+					"Team": 14180,
+					"Car": 14164,
+					"Id": 14237,
+					"Class": 14240,
+					"TeamName": "Stucki Motorsport",
+					"drivers": [
+						{
+							"Forename": "Andreas",
+							"Surname": "Stucki",
+							"Id": 14192
+						}
+					]
+				},
+				{
+					"Name": "#99",
+					"Team": 14181,
+					"Car": 14164,
+					"Id": 14238,
+					"Class": 14240,
+					"TeamName": "GPA Racing",
+					"drivers": [
+						{
+							"Forename": "Ben",
+							"Surname": "Jenkins",
+							"Id": 14220
+						}
+					]
+				},
+				{
+					"Name": "#39",
+					"Team": 14184,
+					"Car": 14164,
+					"Id": 14242,
+					"Class": 14240,
+					"TeamName": "GM Sport",
+					"drivers": [
+						{
+							"Forename": "Jaroslav",
+							"Surname": "Honzík",
+							"Id": 14224
+						}
+					]
+				},
+				{
+					"Name": "#22",
+					"Team": 14183,
+					"Car": 14164,
+					"Id": 14243,
+					"Class": 14240,
+					"TeamName": "Westbourne Motorsport",
+					"drivers": [
+						{
+							"Forename": "Daire",
+							"Surname": "Flock",
+							"Id": 14204
+						}
+					]
+				},
+				{
+					"Name": "#77",
+					"Team": 14179,
+					"Car": 14164,
+					"Id": 14244,
+					"Class": 14240,
+					"TeamName": "AST Competition",
+					"drivers": [
+						{
+							"Forename": "Giovanni",
+							"Surname": "Baumann",
+							"Id": 14249
+						}
+					]
+				},
+				{
+					"Name": "#8",
+					"Team": 14179,
+					"Car": 14164,
+					"Id": 14245,
+					"Class": 14240,
+					"TeamName": "AST Competition",
+					"drivers": [
+						{
+							"Forename": "Alejandro",
+							"Surname": "Suarez",
+							"Id": 14190
+						}
+					]
+				},
+				{
+					"Name": "#999",
+					"Team": 14181,
+					"Car": 14164,
+					"Id": 14246,
+					"Class": 14240,
+					"TeamName": "GPA Racing",
+					"drivers": [
+						{
+							"Forename": "Horn",
+							"Surname": "Horn",
+							"Id": 14247
+						}
+					]
+				},
+				{
+					"Name": "#4",
+					"Team": 14178,
+					"Car": 14164,
+					"Id": 14251,
+					"Class": 14240,
+					"TeamName": "JSB Compétition",
+					"drivers": [
+						{
+							"Forename": "Aurélien",
+							"Surname": "Renet",
+							"Id": 14188
+						}
+					]
+				},
+				{
+					"Name": "#555",
+					"Team": 14166,
+					"Car": 14164,
+					"Id": 14257,
+					"Class": 14240,
+					"TeamName": "Uniq Racing",
+					"drivers": [
+						{
+							"Forename": "Youssef",
+							"Surname": "Gaber",
+							"Id": 14262
+						}
+					]
+				},
+				{
+					"Name": "#64",
+					"Team": 14182,
+					"Car": 14164,
+					"Id": 14258,
+					"Class": 14240,
+					"TeamName": "Milan Compétition",
+					"drivers": [
+						{
+							"Forename": "Cyril",
+							"Surname": "Melet",
+							"Id": 14260
+						}
+					]
+				},
+				{
+					"Name": "#69",
+					"Team": 14182,
+					"Car": 14164,
+					"Id": 14259,
+					"Class": 14240,
+					"TeamName": "Milan Compétition",
+					"drivers": [
+						{
+							"Forename": "Filip",
+							"Surname": "Kunčer",
+							"Id": 14218
+						}
+					]
+				},
+				{
+					"Name": "#14",
+					"Team": 14264,
+					"Car": 14164,
+					"Id": 14265,
+					"Class": 14240,
+					"TeamName": "Stucki Motorsport",
+					"drivers": [
+						{
+							"Forename": "Udo",
+							"Surname": "Brunner",
+							"Id": 14194
 						}
 					]
 				}
@@ -121287,6 +121742,21 @@
 				}
 			]
 		},
+		"13535": {
+			"Name": "#917",
+			"Team": 13430,
+			"Car": 12012,
+			"Id": 13535,
+			"Class": 12302,
+			"TeamName": "Up2race",
+			"drivers": [
+				{
+					"Forename": "Tim",
+					"Surname": "Heinemann",
+					"Id": 6818
+				}
+			]
+		},
 		"13538": {
 			"Name": "#03",
 			"Team": 13537,
@@ -122981,6 +123451,426 @@
 					"Id": 5867
 				}
 			]
+		},
+		"14160": {
+			"Name": "#23",
+			"Team": 14167,
+			"Car": 14155,
+			"Id": 14160,
+			"Class": 1710,
+			"TeamName": "Vodafone Katsura Racing",
+			"drivers": [
+				{
+					"Forename": "Anthony",
+					"Surname": "Reid",
+					"Id": 13658
+				}
+			]
+		},
+		"14168": {
+			"Name": "#023",
+			"Team": 14176,
+			"Car": 14155,
+			"Id": 14168,
+			"Class": 1710,
+			"TeamName": "Katsura Racing",
+			"drivers": [
+				{
+					"Forename": "Roland",
+					"Surname": "Asch",
+					"Id": 7499
+				}
+			]
+		},
+		"14169": {
+			"Name": "#24",
+			"Team": 14167,
+			"Car": 14155,
+			"Id": 14169,
+			"Class": 1710,
+			"TeamName": "Vodafone Katsura Racing",
+			"drivers": [
+				{
+					"Forename": "Laurent",
+					"Surname": "Aïello",
+					"Id": 13318
+				}
+			]
+		},
+		"14170": {
+			"Name": "#4",
+			"Team": 14167,
+			"Car": 14155,
+			"Id": 14170,
+			"Class": 1710,
+			"TeamName": "Vodafone Katsura Racing",
+			"drivers": [
+				{
+					"Forename": "David",
+					"Surname": "Leslie",
+					"Id": 14172
+				}
+			]
+		},
+		"14171": {
+			"Name": "#77",
+			"Team": 14159,
+			"Car": 14155,
+			"Id": 14171,
+			"Class": 1710,
+			"TeamName": "Team Dynamics Max Power Racing",
+			"drivers": [
+				{
+					"Forename": "Matt",
+					"Surname": "Neal",
+					"Id": 14174
+				}
+			]
+		},
+		"14226": {
+			"Name": "#11",
+			"Team": 14182,
+			"Car": 14164,
+			"Id": 14226,
+			"Class": 14240,
+			"TeamName": "Milan Compétition",
+			"drivers": [
+				{
+					"Forename": "Nikola",
+					"Surname": "Tošić",
+					"Id": 14198
+				}
+			]
+		},
+		"14227": {
+			"Name": "#15",
+			"Team": 14181,
+			"Car": 14164,
+			"Id": 14227,
+			"Class": 14240,
+			"TeamName": "GPA Racing",
+			"drivers": [
+				{
+					"Forename": "David",
+					"Surname": "Pouget",
+					"Id": 14200
+				}
+			]
+		},
+		"14228": {
+			"Name": "#151",
+			"Team": 14185,
+			"Car": 14164,
+			"Id": 14228,
+			"Class": 14240,
+			"TeamName": "Team Warm Up",
+			"drivers": [
+				{
+					"Forename": "Stéphane",
+					"Surname": "Eychénne",
+					"Id": 14222
+				}
+			]
+		},
+		"14229": {
+			"Name": "#17",
+			"Team": 14181,
+			"Car": 14164,
+			"Id": 14229,
+			"Class": 14240,
+			"TeamName": "GPA Racing",
+			"drivers": [
+				{
+					"Forename": "Nicky",
+					"Surname": "Taylor",
+					"Id": 14202
+				}
+			]
+		},
+		"14230": {
+			"Name": "#2",
+			"Team": 14177,
+			"Car": 14164,
+			"Id": 14230,
+			"Class": 14240,
+			"TeamName": "Rangoni Corse",
+			"drivers": [
+				{
+					"Forename": "Gaël",
+					"Surname": "Castelli",
+					"Id": 14186
+				}
+			]
+		},
+		"14231": {
+			"Name": "#23",
+			"Team": 14181,
+			"Car": 14164,
+			"Id": 14231,
+			"Class": 14240,
+			"TeamName": "GPA Racing",
+			"drivers": [
+				{
+					"Forename": "Alexandre",
+					"Surname": "Finkelstein",
+					"Id": 14206
+				}
+			]
+		},
+		"14232": {
+			"Name": "#33",
+			"Team": 14184,
+			"Car": 14164,
+			"Id": 14232,
+			"Class": 14240,
+			"TeamName": "GM Sport",
+			"drivers": [
+				{
+					"Forename": "Michel",
+					"Surname": "Faye",
+					"Id": 14208
+				}
+			]
+		},
+		"14233": {
+			"Name": "#43",
+			"Team": 14181,
+			"Car": 14164,
+			"Id": 14233,
+			"Class": 14240,
+			"TeamName": "GPA Racing",
+			"drivers": [
+				{
+					"Forename": "Damiano",
+					"Surname": "Puccetti",
+					"Id": 14210
+				}
+			]
+		},
+		"14234": {
+			"Name": "#54",
+			"Team": 14177,
+			"Car": 14164,
+			"Id": 14234,
+			"Class": 14240,
+			"TeamName": "Rangoni Corse",
+			"drivers": [
+				{
+					"Forename": "Louis",
+					"Surname": "Gehin",
+					"Id": 14212
+				}
+			]
+		},
+		"14235": {
+			"Name": "#55",
+			"Team": 14183,
+			"Car": 14164,
+			"Id": 14235,
+			"Class": 14240,
+			"TeamName": "Westbourne Motorsport",
+			"drivers": [
+				{
+					"Forename": "Ben",
+					"Surname": "Colburn",
+					"Id": 14214
+				}
+			]
+		},
+		"14236": {
+			"Name": "#67",
+			"Team": 14177,
+			"Car": 14164,
+			"Id": 14236,
+			"Class": 14240,
+			"TeamName": "Rangoni Corse",
+			"drivers": [
+				{
+					"Forename": "Umberto",
+					"Surname": "Ciato",
+					"Id": 14216
+				}
+			]
+		},
+		"14237": {
+			"Name": "#9",
+			"Team": 14180,
+			"Car": 14164,
+			"Id": 14237,
+			"Class": 14240,
+			"TeamName": "Stucki Motorsport",
+			"drivers": [
+				{
+					"Forename": "Andreas",
+					"Surname": "Stucki",
+					"Id": 14192
+				}
+			]
+		},
+		"14238": {
+			"Name": "#99",
+			"Team": 14181,
+			"Car": 14164,
+			"Id": 14238,
+			"Class": 14240,
+			"TeamName": "GPA Racing",
+			"drivers": [
+				{
+					"Forename": "Ben",
+					"Surname": "Jenkins",
+					"Id": 14220
+				}
+			]
+		},
+		"14242": {
+			"Name": "#39",
+			"Team": 14184,
+			"Car": 14164,
+			"Id": 14242,
+			"Class": 14240,
+			"TeamName": "GM Sport",
+			"drivers": [
+				{
+					"Forename": "Jaroslav",
+					"Surname": "Honzík",
+					"Id": 14224
+				}
+			]
+		},
+		"14243": {
+			"Name": "#22",
+			"Team": 14183,
+			"Car": 14164,
+			"Id": 14243,
+			"Class": 14240,
+			"TeamName": "Westbourne Motorsport",
+			"drivers": [
+				{
+					"Forename": "Daire",
+					"Surname": "Flock",
+					"Id": 14204
+				}
+			]
+		},
+		"14244": {
+			"Name": "#77",
+			"Team": 14179,
+			"Car": 14164,
+			"Id": 14244,
+			"Class": 14240,
+			"TeamName": "AST Competition",
+			"drivers": [
+				{
+					"Forename": "Giovanni",
+					"Surname": "Baumann",
+					"Id": 14249
+				}
+			]
+		},
+		"14245": {
+			"Name": "#8",
+			"Team": 14179,
+			"Car": 14164,
+			"Id": 14245,
+			"Class": 14240,
+			"TeamName": "AST Competition",
+			"drivers": [
+				{
+					"Forename": "Alejandro",
+					"Surname": "Suarez",
+					"Id": 14190
+				}
+			]
+		},
+		"14246": {
+			"Name": "#999",
+			"Team": 14181,
+			"Car": 14164,
+			"Id": 14246,
+			"Class": 14240,
+			"TeamName": "GPA Racing",
+			"drivers": [
+				{
+					"Forename": "Horn",
+					"Surname": "Horn",
+					"Id": 14247
+				}
+			]
+		},
+		"14251": {
+			"Name": "#4",
+			"Team": 14178,
+			"Car": 14164,
+			"Id": 14251,
+			"Class": 14240,
+			"TeamName": "JSB Compétition",
+			"drivers": [
+				{
+					"Forename": "Aurélien",
+					"Surname": "Renet",
+					"Id": 14188
+				}
+			]
+		},
+		"14257": {
+			"Name": "#555",
+			"Team": 14166,
+			"Car": 14164,
+			"Id": 14257,
+			"Class": 14240,
+			"TeamName": "Uniq Racing",
+			"drivers": [
+				{
+					"Forename": "Youssef",
+					"Surname": "Gaber",
+					"Id": 14262
+				}
+			]
+		},
+		"14258": {
+			"Name": "#64",
+			"Team": 14182,
+			"Car": 14164,
+			"Id": 14258,
+			"Class": 14240,
+			"TeamName": "Milan Compétition",
+			"drivers": [
+				{
+					"Forename": "Cyril",
+					"Surname": "Melet",
+					"Id": 14260
+				}
+			]
+		},
+		"14259": {
+			"Name": "#69",
+			"Team": 14182,
+			"Car": 14164,
+			"Id": 14259,
+			"Class": 14240,
+			"TeamName": "Milan Compétition",
+			"drivers": [
+				{
+					"Forename": "Filip",
+					"Surname": "Kunčer",
+					"Id": 14218
+				}
+			]
+		},
+		"14265": {
+			"Name": "#14",
+			"Team": 14264,
+			"Car": 14164,
+			"Id": 14265,
+			"Class": 14240,
+			"TeamName": "Stucki Motorsport",
+			"drivers": [
+				{
+					"Forename": "Udo",
+					"Surname": "Brunner",
+					"Id": 14194
+				}
+			]
 		}
 	},
 	"tracks": {
@@ -124184,6 +125074,24 @@
 				}
 			]
 		},
+		"9656": {
+			"Name": "Circuit Dijon-Prenois",
+			"Id": 9656,
+			"layouts": [
+				{
+					"Name": "Grand Prix",
+					"Track": 9656,
+					"MaxNumberOfVehicles": 32,
+					"Id": 13948
+				},
+				{
+					"Name": "Short",
+					"Track": 9656,
+					"MaxNumberOfVehicles": 32,
+					"Id": 14256
+				}
+			]
+		},
 		"9657": {
 			"Name": "Circuit Paul Armagnac",
 			"Id": 9657,
@@ -124575,7 +125483,7 @@
 			]
 		},
 		"13431": {
-			"Name": "Fliegerhorst Wunstorf",
+			"Name": "Fliegerhorst Wunstorf - Fliegerhorst Wunstorf",
 			"Id": 13431,
 			"layouts": [
 				{
@@ -125757,12 +126665,24 @@
 			"Track": 13427,
 			"MaxNumberOfVehicles": 99,
 			"Id": 13652
+		},
+		"13948": {
+			"Name": "Grand Prix",
+			"Track": 9656,
+			"MaxNumberOfVehicles": 32,
+			"Id": 13948
+		},
+		"14256": {
+			"Name": "Short",
+			"Track": 9656,
+			"MaxNumberOfVehicles": 32,
+			"Id": 14256
 		}
 	},
 	"classes": {
 		"253": {
 			"Name": "FRJ Cup",
-			"PerformanceIndex": 369,
+			"PerformanceIndex": 378,
 			"Cars": [
 				{
 					"Id": 4865
@@ -125772,7 +126692,7 @@
 		},
 		"255": {
 			"Name": "Aquila CR1 Cup",
-			"PerformanceIndex": 346,
+			"PerformanceIndex": 348,
 			"Cars": [
 				{
 					"Id": 252
@@ -125782,7 +126702,7 @@
 		},
 		"1685": {
 			"Name": "Hillclimb Icons",
-			"PerformanceIndex": 298,
+			"PerformanceIndex": 307,
 			"Cars": [
 				{
 					"Id": 258
@@ -125798,7 +126718,7 @@
 		},
 		"1687": {
 			"Name": "GTR 1",
-			"PerformanceIndex": 329,
+			"PerformanceIndex": 331,
 			"Cars": [
 				{
 					"Id": 1779
@@ -125823,7 +126743,7 @@
 		},
 		"1703": {
 			"Name": "GTR 3",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 6057
@@ -125958,7 +126878,7 @@
 		},
 		"1708": {
 			"Name": "Group 5",
-			"PerformanceIndex": 343,
+			"PerformanceIndex": 345,
 			"Cars": [
 				{
 					"Id": 1700
@@ -125986,7 +126906,7 @@
 		},
 		"1710": {
 			"Name": "Super Touring",
-			"PerformanceIndex": 353,
+			"PerformanceIndex": 356,
 			"Cars": [
 				{
 					"Id": 13049
@@ -126017,13 +126937,16 @@
 				},
 				{
 					"Id": 12829
+				},
+				{
+					"Id": 14155
 				}
 			],
 			"Id": 1710
 		},
 		"1711": {
 			"Name": "Drift",
-			"PerformanceIndex": 354,
+			"PerformanceIndex": 362,
 			"Cars": [
 				{
 					"Id": 10604
@@ -126036,7 +126959,7 @@
 		},
 		"1712": {
 			"Name": "Touring Classics",
-			"PerformanceIndex": 373,
+			"PerformanceIndex": 376,
 			"Cars": [
 				{
 					"Id": 1862
@@ -126055,7 +126978,7 @@
 		},
 		"1713": {
 			"Name": "GTO Classics",
-			"PerformanceIndex": 341,
+			"PerformanceIndex": 335,
 			"Cars": [
 				{
 					"Id": 2405
@@ -126071,7 +126994,7 @@
 		},
 		"1714": {
 			"Name": "P1",
-			"PerformanceIndex": 296,
+			"PerformanceIndex": 290,
 			"Cars": [
 				{
 					"Id": 4308
@@ -126087,7 +127010,7 @@
 		},
 		"1717": {
 			"Name": "Silhouette Series",
-			"PerformanceIndex": 343,
+			"PerformanceIndex": 346,
 			"Cars": [
 				{
 					"Id": 1694
@@ -126106,7 +127029,7 @@
 		},
 		"1921": {
 			"Name": "DTM 2013",
-			"PerformanceIndex": 313,
+			"PerformanceIndex": 314,
 			"Cars": [
 				{
 					"Id": 2420
@@ -126122,7 +127045,7 @@
 		},
 		"1922": {
 			"Name": "WTCC 2013",
-			"PerformanceIndex": 361,
+			"PerformanceIndex": 364,
 			"Cars": [
 				{
 					"Id": 2705
@@ -126144,7 +127067,7 @@
 		},
 		"1923": {
 			"Name": "P2",
-			"PerformanceIndex": 317,
+			"PerformanceIndex": 312,
 			"Cars": [
 				{
 					"Id": 2333
@@ -126166,7 +127089,7 @@
 		},
 		"2378": {
 			"Name": "Procar",
-			"PerformanceIndex": 348,
+			"PerformanceIndex": 359,
 			"Cars": [
 				{
 					"Id": 2339
@@ -126176,7 +127099,7 @@
 		},
 		"2922": {
 			"Name": "ADAC GT Masters 2013",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 2409
@@ -126204,7 +127127,7 @@
 		},
 		"3086": {
 			"Name": "DTM 2014",
-			"PerformanceIndex": 313,
+			"PerformanceIndex": 315,
 			"Cars": [
 				{
 					"Id": 3380
@@ -126220,7 +127143,7 @@
 		},
 		"3375": {
 			"Name": "ADAC GT Masters 2014",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 3500
@@ -126245,7 +127168,7 @@
 		},
 		"3499": {
 			"Name": "DTM 1992",
-			"PerformanceIndex": 350,
+			"PerformanceIndex": 354,
 			"Cars": [
 				{
 					"Id": 3662
@@ -126267,7 +127190,7 @@
 		},
 		"3905": {
 			"Name": "WTCC 2014",
-			"PerformanceIndex": 345,
+			"PerformanceIndex": 347,
 			"Cars": [
 				{
 					"Id": 4046
@@ -126299,7 +127222,7 @@
 		},
 		"4260": {
 			"Name": "DTM 2015",
-			"PerformanceIndex": 313,
+			"PerformanceIndex": 315,
 			"Cars": [
 				{
 					"Id": 4261
@@ -126315,7 +127238,7 @@
 		},
 		"4516": {
 			"Name": "ADAC GT Masters 2015",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 4518
@@ -126343,7 +127266,7 @@
 		},
 		"4517": {
 			"Name": "WTCC 2015",
-			"PerformanceIndex": 345,
+			"PerformanceIndex": 347,
 			"Cars": [
 				{
 					"Id": 4579
@@ -126362,7 +127285,7 @@
 		},
 		"4597": {
 			"Name": "FR2 Cup",
-			"PerformanceIndex": 264,
+			"PerformanceIndex": 274,
 			"Cars": [
 				{
 					"Id": 4598
@@ -126372,7 +127295,7 @@
 		},
 		"4680": {
 			"Name": "Audi Sport TT Cup 2015",
-			"PerformanceIndex": 361,
+			"PerformanceIndex": 363,
 			"Cars": [
 				{
 					"Id": 4681
@@ -126382,7 +127305,7 @@
 		},
 		"4867": {
 			"Name": "Tatuus F4 Cup",
-			"PerformanceIndex": 339,
+			"PerformanceIndex": 338,
 			"Cars": [
 				{
 					"Id": 5051
@@ -126392,7 +127315,7 @@
 		},
 		"5234": {
 			"Name": "Audi TT RS cup",
-			"PerformanceIndex": 344,
+			"PerformanceIndex": 340,
 			"Cars": [
 				{
 					"Id": 4299
@@ -126402,7 +127325,7 @@
 		},
 		"5262": {
 			"Name": "DTM 2016",
-			"PerformanceIndex": 313,
+			"PerformanceIndex": 315,
 			"Cars": [
 				{
 					"Id": 5411
@@ -126418,7 +127341,7 @@
 		},
 		"5383": {
 			"Name": "FR US Cup",
-			"PerformanceIndex": 254,
+			"PerformanceIndex": 262,
 			"Cars": [
 				{
 					"Id": 5348
@@ -126428,7 +127351,7 @@
 		},
 		"5385": {
 			"Name": "KTM X-Bow RR Cup",
-			"PerformanceIndex": 343,
+			"PerformanceIndex": 349,
 			"Cars": [
 				{
 					"Id": 5342
@@ -126438,7 +127361,7 @@
 		},
 		"5634": {
 			"Name": "Mercedes-AMG Motorsport",
-			"PerformanceIndex": 313,
+			"PerformanceIndex": 315,
 			"Cars": [
 				{
 					"Id": 5259
@@ -126448,7 +127371,7 @@
 		},
 		"5652": {
 			"Name": "FR3 Cup",
-			"PerformanceIndex": 311,
+			"PerformanceIndex": 316,
 			"Cars": [
 				{
 					"Id": 5396
@@ -126458,7 +127381,7 @@
 		},
 		"5726": {
 			"Name": "Audi Sport TT Cup 2016",
-			"PerformanceIndex": 361,
+			"PerformanceIndex": 363,
 			"Cars": [
 				{
 					"Id": 5588
@@ -126468,7 +127391,7 @@
 		},
 		"5824": {
 			"Name": "FR X-17 Cup",
-			"PerformanceIndex": 200,
+			"PerformanceIndex": 215,
 			"Cars": [
 				{
 					"Id": 5821
@@ -126515,7 +127438,7 @@
 		},
 		"6036": {
 			"Name": "WTCC 2016",
-			"PerformanceIndex": 345,
+			"PerformanceIndex": 347,
 			"Cars": [
 				{
 					"Id": 6011
@@ -126537,7 +127460,7 @@
 		},
 		"6172": {
 			"Name": "RaceRoom Esports",
-			"PerformanceIndex": 345,
+			"PerformanceIndex": 347,
 			"Cars": [
 				{
 					"Id": 6177
@@ -126565,7 +127488,7 @@
 		},
 		"6309": {
 			"Name": "WTCC 2017",
-			"PerformanceIndex": 345,
+			"PerformanceIndex": 347,
 			"Cars": [
 				{
 					"Id": 6310
@@ -126587,7 +127510,7 @@
 		},
 		"6344": {
 			"Name": "BMW M235i Racing Cup",
-			"PerformanceIndex": 372,
+			"PerformanceIndex": 369,
 			"Cars": [
 				{
 					"Id": 6262
@@ -126597,7 +127520,7 @@
 		},
 		"6345": {
 			"Name": "Porsche 991.2 GT3 Cup",
-			"PerformanceIndex": 342,
+			"PerformanceIndex": 344,
 			"Cars": [
 				{
 					"Id": 4675
@@ -126607,7 +127530,7 @@
 		},
 		"6648": {
 			"Name": "Cayman GT4 Trophy by Manthey-Racing",
-			"PerformanceIndex": 359,
+			"PerformanceIndex": 360,
 			"Cars": [
 				{
 					"Id": 6568
@@ -126627,7 +127550,7 @@
 		},
 		"6794": {
 			"Name": "Mercedes-AMG Motorsport 30 Years of DTM",
-			"PerformanceIndex": 329,
+			"PerformanceIndex": 332,
 			"Cars": [
 				{
 					"Id": 6860
@@ -126677,7 +127600,7 @@
 		},
 		"7041": {
 			"Name": "Super Racer",
-			"PerformanceIndex": 359,
+			"PerformanceIndex": 360,
 			"Cars": [
 				{
 					"Id": 7040
@@ -126687,7 +127610,7 @@
 		},
 		"7075": {
 			"Name": "DTM 1995",
-			"PerformanceIndex": 341,
+			"PerformanceIndex": 337,
 			"Cars": [
 				{
 					"Id": 7076
@@ -126703,7 +127626,7 @@
 		},
 		"7110": {
 			"Name": "Zonda R Cup",
-			"PerformanceIndex": 316,
+			"PerformanceIndex": 322,
 			"Cars": [
 				{
 					"Id": 1824
@@ -126713,7 +127636,7 @@
 		},
 		"7167": {
 			"Name": "DTM 2003",
-			"PerformanceIndex": 324,
+			"PerformanceIndex": 327,
 			"Cars": [
 				{
 					"Id": 7169
@@ -126723,7 +127646,7 @@
 		},
 		"7168": {
 			"Name": "C-Klasse DTM 2005",
-			"PerformanceIndex": 334,
+			"PerformanceIndex": 333,
 			"Cars": [
 				{
 					"Id": 7183
@@ -126733,7 +127656,7 @@
 		},
 		"7214": {
 			"Name": "FR X-90 Cup",
-			"PerformanceIndex": 246,
+			"PerformanceIndex": 257,
 			"Cars": [
 				{
 					"Id": 7218
@@ -126749,7 +127672,7 @@
 		},
 		"7278": {
 			"Name": "ADAC GT Masters 2018",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 7630
@@ -126771,7 +127694,7 @@
 		},
 		"7287": {
 			"Name": "Porsche 964 Cup",
-			"PerformanceIndex": 377,
+			"PerformanceIndex": 379,
 			"Cars": [
 				{
 					"Id": 7396
@@ -126781,7 +127704,7 @@
 		},
 		"7304": {
 			"Name": "Group 4",
-			"PerformanceIndex": 356,
+			"PerformanceIndex": 365,
 			"Cars": [
 				{
 					"Id": 7805
@@ -126794,7 +127717,7 @@
 		},
 		"7765": {
 			"Name": "Volkswagen ID. R",
-			"PerformanceIndex": 296,
+			"PerformanceIndex": 288,
 			"Cars": [
 				{
 					"Id": 7810
@@ -126804,7 +127727,7 @@
 		},
 		"7767": {
 			"Name": "ADAC GT Masters 2020",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 9031
@@ -126883,7 +127806,7 @@
 		},
 		"8248": {
 			"Name": "GT2",
-			"PerformanceIndex": 332,
+			"PerformanceIndex": 339,
 			"Cars": [
 				{
 					"Id": 8652
@@ -126899,7 +127822,7 @@
 		},
 		"8483": {
 			"Name": "Group 2",
-			"PerformanceIndex": 405,
+			"PerformanceIndex": 408,
 			"Cars": [
 				{
 					"Id": 13679
@@ -126918,7 +127841,7 @@
 		},
 		"8600": {
 			"Name": "GTE",
-			"PerformanceIndex": 324,
+			"PerformanceIndex": 325,
 			"Cars": [
 				{
 					"Id": 12430
@@ -126996,7 +127919,7 @@
 		},
 		"8680": {
 			"Name": "Shopping Cart",
-			"PerformanceIndex": 343,
+			"PerformanceIndex": 353,
 			"Cars": [
 				{
 					"Id": 8677
@@ -127006,7 +127929,7 @@
 		},
 		"8681": {
 			"Name": "Porsche Esports Malaysia",
-			"PerformanceIndex": 339,
+			"PerformanceIndex": 343,
 			"Cars": [
 				{
 					"Id": 8792
@@ -127026,7 +127949,7 @@
 		},
 		"9101": {
 			"Name": "DTM 2020 Esport",
-			"PerformanceIndex": 294,
+			"PerformanceIndex": 297,
 			"Cars": [
 				{
 					"Id": 9102
@@ -127039,7 +127962,7 @@
 		},
 		"9205": {
 			"Name": "DTM 2020",
-			"PerformanceIndex": 294,
+			"PerformanceIndex": 297,
 			"Cars": [
 				{
 					"Id": 9206
@@ -127080,7 +128003,7 @@
 		},
 		"9989": {
 			"Name": "Truck Racing",
-			"PerformanceIndex": 404,
+			"PerformanceIndex": 407,
 			"Cars": [
 				{
 					"Id": 9986
@@ -127090,7 +128013,7 @@
 		},
 		"10049": {
 			"Name": "ADAC Esports GT Masters 2021",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 10051
@@ -127112,7 +128035,7 @@
 		},
 		"10050": {
 			"Name": "FR X-22 Cup",
-			"PerformanceIndex": 237,
+			"PerformanceIndex": 231,
 			"Cars": [
 				{
 					"Id": 10018
@@ -127122,7 +128045,7 @@
 		},
 		"10266": {
 			"Name": "Ford Mustang Mach E",
-			"PerformanceIndex": 336,
+			"PerformanceIndex": 328,
 			"Cars": [
 				{
 					"Id": 10263
@@ -127157,7 +128080,7 @@
 		},
 		"10396": {
 			"Name": "DTM 2021",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 10541
@@ -127198,7 +128121,7 @@
 		},
 		"10786": {
 			"Name": "ADAC Esports GT Masters",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 10787
@@ -127226,7 +128149,7 @@
 		},
 		"10899": {
 			"Name": "Crosslé 90F",
-			"PerformanceIndex": 406,
+			"PerformanceIndex": 411,
 			"Cars": [
 				{
 					"Id": 10896
@@ -127236,7 +128159,7 @@
 		},
 		"10909": {
 			"Name": "BMW M2 Cup",
-			"PerformanceIndex": 359,
+			"PerformanceIndex": 358,
 			"Cars": [
 				{
 					"Id": 10599
@@ -127246,7 +128169,7 @@
 		},
 		"10917": {
 			"Name": "DTM Esports 2022",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 10918
@@ -127268,7 +128191,7 @@
 		},
 		"10977": {
 			"Name": "Mazda MX-5 Cup",
-			"PerformanceIndex": 385,
+			"PerformanceIndex": 383,
 			"Cars": [
 				{
 					"Id": 10914
@@ -127278,7 +128201,7 @@
 		},
 		"11055": {
 			"Name": "Praga R1",
-			"PerformanceIndex": 314,
+			"PerformanceIndex": 321,
 			"Cars": [
 				{
 					"Id": 11051
@@ -127310,7 +128233,7 @@
 		},
 		"11485": {
 			"Name": "FRX-22 Esports",
-			"PerformanceIndex": 237,
+			"PerformanceIndex": 231,
 			"Cars": [
 				{
 					"Id": 11474
@@ -127320,7 +128243,7 @@
 		},
 		"11564": {
 			"Name": "Porsche 944 Turbo Cup",
-			"PerformanceIndex": 383,
+			"PerformanceIndex": 385,
 			"Cars": [
 				{
 					"Id": 11561
@@ -127330,7 +128253,7 @@
 		},
 		"11566": {
 			"Name": "ADAC GT Masters 2021",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 11567
@@ -127352,7 +128275,7 @@
 		},
 		"11844": {
 			"Name": "Crosslé 9S",
-			"PerformanceIndex": 381,
+			"PerformanceIndex": 386,
 			"Cars": [
 				{
 					"Id": 11285
@@ -127362,7 +128285,7 @@
 		},
 		"11990": {
 			"Name": "KTM GTX",
-			"PerformanceIndex": 329,
+			"PerformanceIndex": 330,
 			"Cars": [
 				{
 					"Id": 9660
@@ -127372,7 +128295,7 @@
 		},
 		"12003": {
 			"Name": "Mazda Dpi",
-			"PerformanceIndex": 294,
+			"PerformanceIndex": 295,
 			"Cars": [
 				{
 					"Id": 11342
@@ -127382,7 +128305,7 @@
 		},
 		"12015": {
 			"Name": "Porsche Carrera Cup Deutschland 2023",
-			"PerformanceIndex": 339,
+			"PerformanceIndex": 341,
 			"Cars": [
 				{
 					"Id": 12163
@@ -127392,7 +128315,7 @@
 		},
 		"12196": {
 			"Name": "DTM 2023",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 12352
@@ -127414,7 +128337,7 @@
 		},
 		"12302": {
 			"Name": "Porsche 992 GT3 Cup",
-			"PerformanceIndex": 339,
+			"PerformanceIndex": 343,
 			"Cars": [
 				{
 					"Id": 12012
@@ -127424,7 +128347,7 @@
 		},
 		"12770": {
 			"Name": "DTM 2024",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 12788
@@ -127452,7 +128375,7 @@
 		},
 		"12969": {
 			"Name": "Porsche Carrera Cup North America 2024",
-			"PerformanceIndex": 339,
+			"PerformanceIndex": 341,
 			"Cars": [
 				{
 					"Id": 12942
@@ -127462,7 +128385,7 @@
 		},
 		"13129": {
 			"Name": "Hypercars",
-			"PerformanceIndex": 298,
+			"PerformanceIndex": 294,
 			"Cars": [
 				{
 					"Id": 13126
@@ -127478,7 +128401,7 @@
 		},
 		"13136": {
 			"Name": "DTM 2025",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 13190
@@ -127506,7 +128429,7 @@
 		},
 		"13264": {
 			"Name": "DTM 2002",
-			"PerformanceIndex": 324,
+			"PerformanceIndex": 326,
 			"Cars": [
 				{
 					"Id": 13265
@@ -127522,7 +128445,7 @@
 		},
 		"13358": {
 			"Name": "NXT Gen Cup",
-			"PerformanceIndex": 412,
+			"PerformanceIndex": 410,
 			"Cars": [
 				{
 					"Id": 13355
@@ -127532,7 +128455,7 @@
 		},
 		"13397": {
 			"Name": "Alpine A110 Cup",
-			"PerformanceIndex": 363,
+			"PerformanceIndex": 366,
 			"Cars": [
 				{
 					"Id": 13394
@@ -127542,7 +128465,7 @@
 		},
 		"13571": {
 			"Name": "DTM 2026",
-			"PerformanceIndex": 335,
+			"PerformanceIndex": 334,
 			"Cars": [
 				{
 					"Id": 13603
@@ -127567,6 +128490,16 @@
 				}
 			],
 			"Id": 13571
+		},
+		"14240": {
+			"Name": "Renault Clio Cup",
+			"PerformanceIndex": 384,
+			"Cars": [
+				{
+					"Id": 14164
+				}
+			],
+			"Id": 14240
 		}
 	},
 	"manufacturers": {
@@ -127765,6 +128698,10 @@
 		"13407": {
 			"Name": "Alpine",
 			"Id": 13407
+		},
+		"13655": {
+			"Name": "Katsura",
+			"Id": 13655
 		},
 		"13682": {
 			"Name": "Abarth",
@@ -139348,7 +140285,7 @@
 		},
 		"13721": {
 			"Type": "CarTeam",
-			"Name": "GranPay Team",
+			"Name": "Granpay Team by Up2Race",
 			"Id": 13721
 		},
 		"13942": {
@@ -139490,6 +140427,76 @@
 			"Type": "CarTeam",
 			"Name": "Businessolver",
 			"Id": 14103
+		},
+		"14159": {
+			"Type": "CarTeam",
+			"Name": "Team Dynamics Max Power Racing",
+			"Id": 14159
+		},
+		"14166": {
+			"Type": "CarTeam",
+			"Name": "Uniq Racing",
+			"Id": 14166
+		},
+		"14167": {
+			"Type": "CarTeam",
+			"Name": "Vodafone Katsura Racing",
+			"Id": 14167
+		},
+		"14176": {
+			"Type": "CarTeam",
+			"Name": "Katsura Racing",
+			"Id": 14176
+		},
+		"14177": {
+			"Type": "CarTeam",
+			"Name": "Rangoni Corse",
+			"Id": 14177
+		},
+		"14178": {
+			"Type": "CarTeam",
+			"Name": "JSB Compétition",
+			"Id": 14178
+		},
+		"14179": {
+			"Type": "CarTeam",
+			"Name": "AST Competition",
+			"Id": 14179
+		},
+		"14180": {
+			"Type": "CarTeam",
+			"Name": "Stucki Motorsport",
+			"Id": 14180
+		},
+		"14181": {
+			"Type": "CarTeam",
+			"Name": "GPA Racing",
+			"Id": 14181
+		},
+		"14182": {
+			"Type": "CarTeam",
+			"Name": "Milan Compétition",
+			"Id": 14182
+		},
+		"14183": {
+			"Type": "CarTeam",
+			"Name": "Westbourne Motorsport",
+			"Id": 14183
+		},
+		"14184": {
+			"Type": "CarTeam",
+			"Name": "GM Sport",
+			"Id": 14184
+		},
+		"14185": {
+			"Type": "CarTeam",
+			"Name": "Team Warm Up",
+			"Id": 14185
+		},
+		"14264": {
+			"Type": "CarTeam",
+			"Name": "Raceroom",
+			"Id": 14264
 		}
 	}
-}
+};
