@@ -1,4 +1,4 @@
-var r3eData = {
+{
 	"cars": {
 		"252": {
 			"Name": "Aquila CR1 Sports GT",
@@ -140499,4 +140499,4 @@ var r3eData = {
 			"Id": 14264
 		}
 	}
-};
+}
