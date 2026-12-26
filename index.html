@@ -1,196 +1,682 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SimRacing Fahrzeug-Filter</title>
-    <!-- Verknüpfung zur externen CSS-Datei -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RaceRoom Liste</title>
+<style>
+:root{--bg:#0d0e11;--fg:#e8e9ed;--mut:#8b909a;--line:#23262e;--acc:#c8102e;--card:#16181d}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0 auto 0 0}
+main{padding:14px 18px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button,.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+input,select{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;min-width:170px}
+.info{color:var(--mut);margin:6px 0}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--card);cursor:pointer;white-space:nowrap;position:sticky;top:0}
+tr:hover td{background:var(--card)}
+tbody tr.clickable{cursor:pointer}
+td a{color:var(--acc);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* R3E-Shop Grid (5 nebeneinander für Liveries & Strecken-Layouts) */
+.livery-gallery{margin-top:18px}
+.livery-gallery h2{font-size:15px;margin:0 0 12px 0;color:var(--fg);font-weight:600}
+.livery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:1200px){.livery-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){.livery-grid{grid-template-columns:repeat(2,1fr)}}
+.livery-card{background:#090a0c;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.livery-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.livery-img-wrap{aspect-ratio:16/9;background:radial-gradient(circle at center,#1d2028 0%,#07080a 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.livery-img-wrap.square{aspect-ratio:1/1}
+.livery-img-wrap.pad{padding:12px}
+.livery-img-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.livery-meta{padding:10px 12px;background:var(--card);border-top:1px solid var(--line);font-size:13px}
+.livery-title{font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.livery-sub{color:var(--mut);font-size:12px;margin-top:2px}
+
+/* Strecken-Kacheln */
+.track-card{cursor:pointer}
+.track-card .livery-img-wrap img{object-fit:cover}
+#trackgrid{margin-bottom:6px}
+
+/* Klassen-Kacheln: Auto als Hintergrund, Logo links oben */
+.class-card{cursor:pointer}
+.class-card .livery-img-wrap{position:relative}
+.class-card .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.class-card .logo{position:absolute;top:8px;left:8px;z-index:1;width:auto;height:auto;max-height:72px;max-width:45%;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+
+/* Rennserien: Logo, Flagge, aufklappbare Details */
+.slogo{width:40px;height:40px;object-fit:contain;display:block;border-radius:6px;background:#fff;padding:3px}
+.slogo.ini{display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--mut);padding:0}
+.land{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.land .flag{height:18px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15);display:inline-block}
+.land .globe{font-size:18px;line-height:1}
+.chev{color:var(--mut);width:28px;text-align:center}
+.chev span{display:inline-block;transition:transform .15s}
+.srow.open .chev span{transform:rotate(180deg)}
+.sdetail td{background:var(--card);padding:12px 10px 14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.dl{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+
+/* Rennserien-Kacheln */
+.series-card{cursor:pointer}
+.series-card .livery-img-wrap{position:relative}
+.series-card .biglogo{height:72%;width:auto;max-width:85%;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+.series-card .biglogo.ini{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:30px;color:var(--mut);padding:0}
+.series-card .flags{position:absolute;top:8px;left:8px;z-index:1;display:flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:90%}
+.series-card .flags .flag{height:16px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.5);display:block}
+.series-card .flags .globe{font-size:18px;line-height:1}
+.sdetail-box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+</style>
 </head>
 <body>
+<header>
+  <h1>RaceRoom Daten</h1>
+  <span class="info" id="status">Lade Daten …</span>
+  <label class="btn">JSON-Datei wählen<input type="file" id="file" accept=".json" hidden></label>
+  <button class="btn" id="csv">CSV exportieren</button>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="filters" id="filters"></div>
+  <div class="info" id="count"></div>
+  <div id="trackgrid"></div>
+  <div class="wrap" id="tblwrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  <div id="gallery"></div>
+</main>
+<script>
+const SRC='https://raw.githubusercontent.com/kwstudios-sweden/r3e-spectator-overlay/refs/heads/master/r3e-data.json';
+let D=null,tab='cars',sortKey=null,sortDir=1,view=[],cols=[];
+const F={q:'',man:'',cls:'',car:'',trk:'',reg:'',cat:'',ser:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS={cars:'Autos',tracks:'Strecken',classes:'Klassen',manufacturers:'Hersteller',series:'Rennserien',r3e:'R3E'};
 
-    
-    <!-- HAUPT-LAYOUT CONTAINER -->
-    <div class="layout-container">
-        
-        <!-- LINKE SPALTE: LOGO UND DROPDOWNS -->
-        <aside class="left-sidebar">
+const SERIES=[
+  // Benelux
+  {Serie:'Supercar Challenge',Region:'Benelux',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3, Cup, TCR, Tourenwagen',Strecken:'Zandvoort, Spa-Francorchamps, Zolder, Assen',Hinweis:'Leistungsgewicht-Einstufung, 60-Min.-Rennen mit Pflichtstopp',Link:'https://www.supercarchallenge.nl'},
+  {Serie:'Benelux Endurance Championship (BEC)',Region:'Benelux',Kategorie:'Langstrecke',Fahrzeuge:'GT & Tourenwagen (BoP)',Strecken:'Zandvoort, Spa-Francorchamps, Zolder, Assen',Hinweis:'3-Stunden-Rennen für 2- bis 3-köpfige Teams',Link:'https://www.supercarchallenge.nl'},
+  {Serie:'Belcar Endurance Championship',Region:'Benelux',Kategorie:'Langstrecke',Fahrzeuge:'GT-Cup bis Club Challenge (5 Klassen)',Strecken:'Zolder, Assen, Spa-Francorchamps',Hinweis:'Offizielle belgische Meisterschaft, Highlight: 24h Zolder',Link:'https://www.belcarseries.com'},
+  {Serie:'Porsche Carrera Cup Benelux',Region:'Benelux',Kategorie:'Markenpokal',Fahrzeuge:'Porsche 911 GT3 Cup',Strecken:'Spa-Francorchamps, Zandvoort, Zolder, Assen, Hockenheimring, Red Bull Ring',Hinweis:'12 Rennen an 6 Wochenenden, ProAm- & Rookie-Wertung',Link:'https://racing.porsche.com/series/carrera-cup-benelux',_logo:'https://upload.wikimedia.org/wikipedia/en/3/31/PorscheCarreraCupBeneluxLogo.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20250508221410'},
+  {Serie:'Mazda MX-5 Cup Benelux',Region:'Benelux',Kategorie:'Markenpokal',Fahrzeuge:'Mazda MX-5 Cup',Strecken:'Zandvoort, Spa-Francorchamps, Zolder, Assen',Hinweis:'Kostengünstige Einstiegsserie im Rahmen der Supercar Challenge',Link:'https://www.mazda-mx5cup.nl',_logo:'https://scontent-zrh1-1.cdninstagram.com/v/t51.82787-19/653567524_18164354677413889_3167164284250450535_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GCSm9CYBGB9kYohAAGdqDdwiB-QrbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=ZYm8MrFMK_0Q7kNvwFo0-E4&_nc_oc=Adq9p9x0sBNzRrJexY56ZNwVkXuif0y7i7y0ynOLsPNMa0DlHiMoVFOnClEGdS8e6IY&_nc_zt=24&_nc_ht=scontent-zrh1-1.cdninstagram.com&_nc_gid=s2nVRndIhIsRIe7efutRlQ&_nc_ss=7b789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQW5-nrOaSvQkMaUAqjnohmj7to41eRFCcJ2NAFllWvTZw&oe=6B2B5A14'},
 
-<!-- Überarbeitete Fahrerkarte in der Sidebar -->
-<div id="driver-info-box" class="driver-meta-info">
-    <div class="driver-profile-top">
-        <img id="driver-avatar" src="" alt="Avatar" style="display: none;">
-        <h2 id="driver-name">Wird geladen...</h2>
-    </div>
-    <hr class="profile-divider">
-    
-    <div class="driver-meta-item">
-        <span class="meta-label">👤 Team:</span>
-        <span id="info-team" class="meta-value">-</span>
-    </div>
-    <div class="driver-meta-item">
-        <span class="meta-label">🎖️ Rank:</span>
-        <span id="info-rank" class="meta-value">-</span>
-    </div>
-    <div class="driver-meta-item">
-        <span class="meta-label">🆔 User ID:</span>
-        <span id="info-userid" class="meta-value">-</span>
-    </div>
-    <div class="driver-meta-item">
-        <span class="meta-label">🌐 Nation:</span>
-        <span id="info-nation" class="meta-value">
-            <img id="country-flag" src="" alt="Flagge" style="display: none; width: 18px; height: auto; border-radius: 2px; vertical-align: middle; margin-right: 6px;">
-            <span id="country-name">-</span>
-        </span>
-    </div>
-</div>
+  // Großbritannien
+  {Serie:'British Touring Car Championship (BTCC)',Region:'Großbritannien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'NGTC-Tourenwagen',Strecken:'Donington Park, Brands Hatch, Snetterton, Thruxton, Oulton Park, Croft, Knockhill, Silverstone',Hinweis:'Aushängeschild Großbritanniens, 3 Sprintrennen pro Wochenende',Link:'https://www.btcc.net'},
+  {Serie:'British GT Championship',Region:'Großbritannien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3, GT4',Strecken:'Oulton Park, Silverstone, Donington Park, Spa-Francorchamps, Snetterton, Brands Hatch',Hinweis:'SRO-Serie mit 1- bis 3-Stunden-Rennen und Fahrerwechsel',Link:'https://www.britishgt.com'},
+  {Serie:'GT Cup Championship',Region:'Großbritannien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3, GTO, Cup, GT4 (6 Gruppen)',Strecken:'Donington Park, Brands Hatch, Silverstone, Snetterton, Oulton Park',Hinweis:'Beliebte Breitensport- und Pro-Am-GT-Serie',Link:'https://www.gtcup.co.uk'},
+  {Serie:'Porsche Carrera Cup Great Britain',Region:'Großbritannien',Kategorie:'Markenpokal',Fahrzeuge:'Porsche 911 GT3 Cup (510 PS)',Strecken:'Donington Park, Brands Hatch, Snetterton, Thruxton, Oulton Park, Croft, Knockhill, Silverstone',Hinweis:'Offizieller britischer Markenpokal im BTCC-Rahmenprogramm',Link:'https://www.porsche.com/uk/motorsportandevents/motorsport/'},
+  {Serie:'TCR UK Championship',Region:'Großbritannien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'TCR-Tourenwagen',Strecken:'Brands Hatch, Donington Park, Croft, Oulton Park, Silverstone, Snetterton',Hinweis:'Britische Meisterschaft nach internationalem TCR-Reglement',Link:'https://www.tcr-uk.co.uk'},
+  {Serie:'GB3 Championship',Region:'Großbritannien',Kategorie:'Formelsport',Fahrzeuge:'Tatuus MSV-022 (Formel 3)',Strecken:'Oulton Park, Silverstone, Spa-Francorchamps, Hungaroring, Zandvoort, Donington Park, Brands Hatch',Hinweis:'Höchste nationale Monoposto-Serie (ehem. BRDC British F3)',Link:'https://www.gb-3.net'},
+  {Serie:'GB4 Championship',Region:'Großbritannien',Kategorie:'Formelsport',Fahrzeuge:'Tatuus F4-T014',Strecken:'Oulton Park, Silverstone, Donington Park, Snetterton, Brands Hatch',Hinweis:'Kostengünstige Einsteiger-Formelserie unterhalb der GB3',Link:'https://www.gb-4.net'},
+  {Serie:'F4 British Championship',Region:'Großbritannien',Kategorie:'Formelsport',Fahrzeuge:'Tatuus F4-T421',Strecken:'Donington Park, Brands Hatch, Snetterton, Thruxton, Oulton Park, Croft, Knockhill, Silverstone, Zandvoort',Hinweis:'FIA-zertifizierte Formel-4-Meisterschaft im BTCC-Rahmenprogramm',Link:'https://fiaformula4.com'},
+  {Serie:'Clio Cup Great Britain',Region:'Großbritannien',Kategorie:'Markenpokal',Fahrzeuge:'Renault Clio Cup (Modell 2024)',Strecken:'Brands Hatch, Donington Park',Hinweis:'2024 neu aufgelegt von MotorSport Vision Trackdays, u. a. im Rahmenprogramm der GT World Challenge Europe',Link:'https://www.msv.com'},
+  {Serie:'Porsche Club Motorsport (Porsche Club Great Britain)',Region:'Großbritannien',Kategorie:'Markenpokal',Fahrzeuge:'Porsche 911 (996 / 997), Cayman, Boxster',Strecken:'Donington Park, Snetterton, Oulton Park, Anglesey, Silverstone',Hinweis:'Drei Meisterschaften (Club Championship with Pirelli, AM Championship, Boxster Cup), je Veranstaltung zwei 25-Minuten-Rennen',Link:'https://www.porscheclubgb.com/motorsport'},
 
+  // Frankreich
+  {Serie:'FFSA GT (GT4 France)',Region:'Frankreich',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT4',Strecken:'Nogaro, Dijon-Prenois, Magny-Cours, Circuit Paul Ricard, Lédenon, Val de Vienne',Hinweis:'Wichtigste nationale GT-Meisterschaft Frankreichs (SRO)',Link:'https://ffsagt.gt4series.com/',_logo:'https://ffsagt.gt4series.com/assets/img/ffsa-gt4-logo-2023.svg'},
+  {Serie:'FFSA Tourisme (TC France)',Region:'Frankreich',Kategorie:'GT & Tourenwagen',Fahrzeuge:'TCR, GT Light, Kompaktsportler',Strecken:'Nogaro, Dijon-Prenois, Magny-Cours, Circuit Paul Ricard, Lédenon, Val de Vienne',Hinweis:'Breite Tourenwagen-Serie direkt unterhalb der GT4',Link:'https://www.ffsatourisme.fr'},
+  {Serie:'FFSA F4 (Championnat de France F4)',Region:'Frankreich',Kategorie:'Formelsport',Fahrzeuge:'Mygale M21-F4',Strecken:'Nogaro, Magny-Cours, Circuit Paul Ricard, Spa-Francorchamps, Dijon-Prenois, Lédenon',Hinweis:'Zentral von der FFSA Academy betreute Nachwuchsserie',Link:'https://www.ffsaacademy.org'},
+  {Serie:'Alpine Elf Cup Series',Region:'Frankreich',Kategorie:'Markenpokal',Fahrzeuge:'Alpine A110 Cup',Strecken:'Nogaro, Dijon-Prenois, Magny-Cours, Circuit Paul Ricard, Spa-Francorchamps',Hinweis:'Nationaler Markenpokal im Rahmenprogramm der FFSA',Link:'https://www.alpineelfcupseries.com'},
+  {Serie:'Coupe de France des Circuits',Region:'Frankreich',Kategorie:'GT & Tourenwagen',Fahrzeuge:'Einsitzer, Prototypen, Tourenwagen, GT',Strecken:'Pau-Arnos, Croix-en-Ternois, Lédenon, Albi, Val de Vienne, Le Mans (Bugatti), Nogaro',Hinweis:'Traditionsreiche Clubsport- und Breitensport-Meisterschaft',Link:'https://www.ffsa.org'},
 
-    <div class="logo-container">
-        <img id="serien-logo" src="" alt="Serien-Logo" style="display: none;">
-    </div>
-    
-    <!-- 🚀 NEU: Box für Rennlänge und Pitstop direkt unter dem Logo -->
-    <div id="series-meta-box" class="series-extra-info" style="display: none;">
-        <div class="meta-item">🏁 <strong>Länge:</strong> <span id="info-laenge">-</span></div>
-        <div class="meta-item">⛽ <strong>Pitstop:</strong> <span id="info-pitstop">-</span></div>
-    </div>
-    
-   
-            
-            <div class="filter-group">
-                <label for="filter-serie">Rennserie</label>
-                <select id="filter-serie">
-                    <option value="all">Alle Serien</option>
-                </select>
-            </div>
-            
-            <div class="filter-group">
-                <label for="filter-class">Klasse</label>
-                <select id="filter-class" disabled>
-                    <option value="all">Alle Klassen</option>
-                </select>
-            </div>
-            
-            <div class="filter-group">
-                <label for="filter-brand">Hersteller (Brand)</label>
-                <select id="filter-brand" disabled>
-                    <option value="all">Alle Hersteller</option>
-                </select>
-            </div>
+  // Spanien & Portugal (Iberia)
+  {Serie:'Iberian Supercars / CPV',Region:'Spanien & Portugal',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT4, GTC, Tourenwagen',Strecken:'Portimão (Algarve), Estoril, Jarama, Jerez, Valencia (Ricardo Tormo)',Hinweis:'Gemeinsame Königsklasse für Spanien und Portugal',Link:'https://www.gt4south.com/',_logo:'https://static.wixstatic.com/media/4103ea_d64f88ad1f6a4afb89a61f651c3ade86~mv2.png/v1/fill/w_192,h_101,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/SCE%20branco%20(1).png',_logoBg:'transparent'},
+  {Serie:'TCR Spain',Region:'Spanien & Portugal',Kategorie:'GT & Tourenwagen',Fahrzeuge:'TCR-Tourenwagen',Strecken:'Jarama, Valencia (Ricardo Tormo), Navarra, Barcelona-Catalunya, Circuit Paul Ricard',Hinweis:'Offizielle spanische Tourenwagen-Meisterschaft',Link:'https://spain.tcr-series.com/'},
+  {Serie:'Campeonato de España de Resistencia (GT-CER)',Region:'Spanien & Portugal',Kategorie:'Langstrecke',Fahrzeuge:'GT3, GT4, Cup-Porsche, Tourenwagen',Strecken:'Barcelona-Catalunya, Valencia (Ricardo Tormo), MotorLand Aragón, Jerez, Navarra',Hinweis:'Spanische Langstrecken-Meisterschaft',Link:'https://www.vlineorg.com',_logo:'https://images.hoobaweb.com/1462/pqimg-640-640/logo-header-gran.png'},
+  {Serie:'F4 Spanish Championship',Region:'Spanien & Portugal',Kategorie:'Formelsport',Fahrzeuge:'Tatuus F4-T421',Strecken:'Valencia (Ricardo Tormo), Portimão (Algarve), MotorLand Aragón, Jarama, Jerez, Navarra, Barcelona-Catalunya',Hinweis:'Eine der teilnehmerstärksten F4-Serien weltweit',Link:'https://www.f4spain.org'},
 
-            <div class="filter-group">
-                <label for="filter-track">Strecke</label>
-                <select id="filter-track" disabled>
-                    <option value="all">Alle Strecken</option>
-                </select>
-            </div>
+  // Deutschland
+  {Serie:'DTM (Deutsche Tourenwagen Masters)',Region:'Deutschland',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3',Strecken:'Oschersleben, Lausitzring, Zandvoort, Norisring, Nürburgring, Sachsenring, Red Bull Ring, Hockenheimring',Hinweis:'Königsklasse unter ADAC-Dach, 2 Sprintrennen ohne Fahrerwechsel',Link:'https://www.dtm.com'},
+  {Serie:'ADAC GT Masters',Region:'Deutschland',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3',Strecken:'Oschersleben, Zandvoort, Nürburgring, Spa-Francorchamps, Red Bull Ring, Hockenheimring',Hinweis:'Nationale GT3-Nachwuchs- und Pro-Am-Serie („Road to DTM“)',Link:'https://www.adac-motorsport.de/adac-gt-masters'},
+  {Serie:'ADAC GT4 Germany',Region:'Deutschland',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT4',Strecken:'Oschersleben, Lausitzring, Norisring, Nürburgring, Sachsenring, Red Bull Ring, Hockenheimring',Hinweis:'Zwei Piloten pro Auto, einstündige Rennen mit Fahrerwechsel',Link:'https://www.adac-motorsport.de/adac-gt4-germany'},
+  {Serie:'Porsche Sixt Carrera Cup Deutschland',Region:'Deutschland',Kategorie:'Markenpokal',Fahrzeuge:'Porsche 911 GT3 Cup',Strecken:'Oschersleben, Zandvoort, Norisring, Nürburgring, Sachsenring, Red Bull Ring, Hockenheimring, Spa-Francorchamps',Hinweis:'Traditionsreicher Markenpokal, zwei 30-Min.-Sprintrennen',Link:'https://www.porsche.com/germany/sportandevents/motorsport/customerracing/racing/carreracup/'},
+  {Serie:'BMW M2 Cup',Region:'Deutschland',Kategorie:'Markenpokal',Fahrzeuge:'BMW M2 Racing',Strecken:'Lausitzring, Norisring, Nürburgring, Sachsenring, Red Bull Ring, Hockenheimring',Hinweis:'Kostengünstiger ADAC-Nachwuchs-Markenpokal',Link:'https://www.bmwm2cup.com'},
+  {Serie:'DMV BMW Challenge',Region:'Deutschland',Kategorie:'Markenpokal',Fahrzeuge:'BMW 318ti Cup, 325ti / 330i (E46), MINI Challenge R53, M240i Racing, M2, M4 GT4 (mehrere Klassen)',Strecken:'Hockenheimring, Oschersleben, Nürburgring, Zolder, Lausitzring',Hinweis:'Breitensport-Markenpokal im Rahmen der DMV Goodyear Racing Days, zwei Sprintrennen pro Veranstaltung, Ausschreiber HWA automotive',Link:'https://www.dmv-bmw-challenge.com/'},
+  {Serie:'Nürburgring Langstrecken-Serie (NLS)',Region:'Deutschland',Kategorie:'Langstrecke',Fahrzeuge:'GT3 (SP9) bis Serienwagen',Strecken:'Nürburgring Nordschleife + GP-Kurs',Hinweis:'4- bis 6-Stunden-Rennen, DMSB Permit Nordschleife erforderlich',Link:'https://www.nuerburgring-langstrecken-serie.de'},
+  {Serie:'Rundstrecken-Challenge Nürburgring (RCN)',Region:'Deutschland',Kategorie:'Langstrecke',Fahrzeuge:'Tourenwagen & GT (Breitensport)',Strecken:'Nürburgring Nordschleife',Hinweis:'Einstieg & Qualifikation für die Nordschleifen-Permit',Link:'https://www.r-c-n.com'},
+  {Serie:'ADAC Prototype Cup (Prototype Cup Germany)',Region:'Deutschland',Kategorie:'Prototypen',Fahrzeuge:'LMP3-Prototypen',Strecken:'Spa-Francorchamps, Lausitzring, Norisring, Nürburgring, Sachsenring, Hockenheimring',Hinweis:'Organisiert von ADAC und Creventic',Link:'https://www.prototypecup.com'},
+  {Serie:'Spezial Tourenwagen Trophy (STT) / DMV NES 500',Region:'Deutschland',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT, TCR, ältere Tourenwagen',Strecken:'Hockenheimring, Nürburgring, Assen, Zolder, Oschersleben, Spa-Francorchamps',Hinweis:'Etablierte Breitensport- und Clubsport-Serien',Link:'https://www.spezial-tourenwagen-trophy.de',_logo:'https://static.spezial-tourenwagen-trophy.de/srv/static/images/logos/spezial-tourenwagen-trophy.png'},
+  {Serie:'Hankook Cup- und Tourenwagen Trophy (CTT)',Region:'Deutschland',Kategorie:'GT & Tourenwagen',Fahrzeuge:'Tourenwagen & GT (ehem. Cup-/WTCC-Fahrzeuge), Gruppe A, B, 24h Spezial, max. 3,6 Liter Hubraum',Strecken:'Hockenheimring, Assen, Nürburgring, Zolder, Spa-Francorchamps',Hinweis:'Etablierte nationale Serie für Tourenwagen und GTs, Klassenwertung zählt zur Meisterschaft; Saisonfinale 2026 mit 54 Fahrzeugen',Link:'https://www.cup-tourenwagen-trophy.de'},
+  {Serie:'Porsche Club Historic Challenge (PCHC)',Region:'Deutschland',Kategorie:'Markenpokal',Fahrzeuge:'Porsche 914 bis 992 (bis Modelljahr 2021), GT3 Cup, GT4, GT3 R, Classic Cup 964 / 993',Strecken:'Hockenheimring, Oschersleben, Nürburgring (2x), Zolder, Assen',Hinweis:'Nationale Serie des Porsche Club Deutschland (National A mit Auslandsrennen), 6 Veranstaltungen mit 12 Rennen, 12 Klassen; Einschreibung nur für Porsche-Club-Mitglieder',Link:'https://www.porsche-club-deutschland.de/pchc-porsche-club-historic-challenge/'},
+  {Serie:'MOMO Sportscar Supercup',Region:'Deutschland',Kategorie:'Prototypen',Fahrzeuge:'Gruppe-C- und IMSA-GTP-Sportprototypen (zeitgenössisch und später)',Strecken:'Hockenheimring',Hinweis:'Rahmenserie beim Hockenheim Historic, organisiert von Gebhardt Marketing & Service',Link:'https://www.groupcsupercup.com',_logo:'https://sportscar-supercup.com/wp-content/uploads/2024/03/MOMO_SportscarSupercup_Logo_MitBHH_4c_wht_RZ-300x253.png',_logoBg:'transparent'},
 
+  // Österreich
+  {Serie:'Österreichische Tourenwagen-Staatsmeisterschaft (ÖTM)',Region:'Österreich',Kategorie:'GT & Tourenwagen',Fahrzeuge:'Tourenwagen & GT',Strecken:'Red Bull Ring, Salzburgring, Brünn, Most, Pannoniaring, Slovakiaring',Hinweis:'Offizielle nationale Meisterschaft der AMF',Link:'https://www.austria-motorsport.at'},
+  {Serie:'Endurance Pokal (AMF)',Region:'Österreich',Kategorie:'Langstrecke',Fahrzeuge:'Tourenwagen & GT (mehrere Klassen)',Strecken:'Red Bull Ring, Salzburgring, Pannoniaring, Slovakiaring, Brünn',Hinweis:'Österreichische Langstrecken-Wertung auf der Rundstrecke',Link:'https://www.austria-motorsport.at'},
+  {Serie:'Austrian GT',Region:'Österreich',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT-Klassen',Strecken:'Red Bull Ring, Salzburgring, Most, Brünn, Hungaroring, Slovakiaring',Hinweis:'Junge österreichische GT-Serie mit Zentraleuropa-Kalender',Link:'https://www.austriangt.at',_logo:'https://austrian-gt.com/wp-content/uploads/2025/01/AGT_Logo-768x133.png.webp'},
+  {Serie:'P9 Challenge',Region:'Österreich',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3, GT4, Cup-Fahrzeuge',Strecken:'Red Bull Ring, Salzburgring, Hockenheimring, Most, Brünn',Hinweis:'Österreichisch geprägte GT- und Tourenwagen-Serie',Link:'https://www.p9-challenge.com'},
+  {Serie:'Porsche Sprint Challenge Central Europe (PSCCE)',Region:'Österreich',Kategorie:'Markenpokal',Fahrzeuge:'Porsche 911 GT3 Cup / Cayman GT4',Strecken:'Red Bull Ring, Salzburgring, Slovakiaring, Most, Hungaroring',Hinweis:'Organisiert von Lechner Racing unter AMF-Hoheit',Link:'https://www.porschesprint.com'},
+  {Serie:'Sports Car Challenge (SCC)',Region:'Österreich',Kategorie:'Prototypen',Fahrzeuge:'CN- & LMP3-Prototypen',Strecken:'Red Bull Ring, Salzburgring, Hockenheimring, Nürburgring, Monza',Hinweis:'FIA-Zonen-Serie mit starker österreichischer Beteiligung',Link:'https://www.sportscarchallenge.at'},
+  {Serie:'BOSS GP',Region:'Österreich',Kategorie:'Formelsport',Fahrzeuge:'Historische F1, GP2, IndyCar',Strecken:'Red Bull Ring, Hockenheimring, Monza, Mugello, Nürburgring, Assen',Hinweis:'In Österreich beheimatete und von der AMF lizenzierte Serie',Link:'https://www.bossgp.com'},
+  {Serie:'Histo Cup Austria',Region:'Österreich',Kategorie:'Historisch',Fahrzeuge:'Historische Tourenwagen, GT, Youngtimer, Formel',Strecken:'Red Bull Ring, Salzburgring, Brünn, Pannoniaring, Slovakiaring, Grobnik',Hinweis:'Eine der größten historischen Rennserien Mitteleuropas',Link:'https://www.histocup.com'},
 
-<div class="sidebar-license-box">
-    <div class="license-wrapper">
-        <img src="Fahrer/DriverID.png" alt="Fahrerlizenz" class="license-card-img">
-        <img id="license-avatar" src="" alt="Fahrer Foto" style="display: none;">
-        <span id="license-number-text">-</span>
-        
-        <!-- Die drei Textzeilen auf der linken Kartenseite -->
-        <span id="license-lastname-text" class="license-field">-</span>
-        <span id="license-firstname-text" class="license-field">-</span>
-        <span id="license-login-text" class="license-field">-</span>
-	<!-- NEU: Dynamische Landesflagge über der aufgedruckten Flagge -->
-        <img id="license-country-flag" src="" alt="Landesflagge" style="display: none;">
-	<span id="license-rank-text">-</span>
+// Zentraleuropa (FIA CEZ)
+  {Serie:'FIA CEZ Circuit Championship (Sprint)',Region:'Zentraleuropa (FIA CEZ)',Kategorie:'GT & Tourenwagen',Fahrzeuge:'Tourenwagen, GT, Cup- und Markenpokal-Klassen (je nach Veranstaltung)',Strecken:'Red Bull Ring, Navak, Slovakiaring, Brünn, Hungaroring',Hinweis:'Zonenmeisterschaft der FIA, jeweils 2 Rennen pro Veranstaltung, Wertung parallel zu nationalen Meisterschaften',Link:'https://www.cez-motorsport.com'},
+  {Serie:'FIA CEZ Endurance Championship',Region:'Zentraleuropa (FIA CEZ)',Kategorie:'Langstrecke',Fahrzeuge:'GT & Tourenwagen (je nach Veranstaltung)',Strecken:'Hungaroring, Brünn, Slovakiaring, Red Bull Ring',Hinweis:'Langstreckenwertung der Zone, teils gemeinsam mit der ungarischen Endurance-Meisterschaft',Link:'https://www.cez-motorsport.com'},
+  {Serie:'FIA F4 CEZ Championship',Region:'Zentraleuropa (FIA CEZ)',Kategorie:'Formelsport',Fahrzeuge:'Formel 4 (FIA-zertifiziert)',Strecken:'Salzburgring, Most, Red Bull Ring, Hungaroring, Slovakiaring, Brünn',Hinweis:'6 Veranstaltungen mit 18 Rennen, Nachwuchsserie für Mittel- und Osteuropa',Link:'https://www.f4-cez.com'},
 
-    </div>
-</div>
+  // Japan
+  {Serie:'Super GT',Region:'Japan',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT500 (Class 1), GT300 (GT3 / JAF-GT)',Strecken:'Okayama, Fuji Speedway, Suzuka, Sepang, Sugo, Autopolis, Motegi',Hinweis:'Königsklasse des japanischen Motorsports mit Reifenwettbewerb',Link:'https://supergt.net'},
+  {Serie:'Super Formula',Region:'Japan',Kategorie:'Formelsport',Fahrzeuge:'Dallara SF23 (Toyota / Honda)',Strecken:'Suzuka, Autopolis, Sugo, Fuji Speedway, Motegi',Hinweis:'Schnellste Monoposto-Serie Asiens direkt unterhalb der Formel 1',Link:'https://superformula.net'},
+  {Serie:'Super Taikyu Series',Region:'Japan',Kategorie:'Langstrecke',Fahrzeuge:'GT3, GT4, TCR, ST-1 bis ST-5',Strecken:'Suzuka, Fuji Speedway (24h), Sugo, Autopolis, Motegi, Okayama',Hinweis:'Traditionsreiche japanische Langstreckenserie, Highlight: Fuji 24h',Link:'https://supertaikyu.com'},
+  {Serie:'Porsche Carrera Cup Japan (PCCJ)',Region:'Japan',Kategorie:'Markenpokal',Fahrzeuge:'Porsche 911 GT3 Cup',Strecken:'Suzuka, Fuji Speedway, Okayama, Sugo, Motegi',Hinweis:'Offizieller japanischer Markenpokal (u. a. im F1- & Super-GT-Rahmen)',Link:'https://www.porsche.co.jp/ms/pccj/'},
+  {Serie:'F4 Japanese Championship',Region:'Japan',Kategorie:'Formelsport',Fahrzeuge:'Toray Carbon Magic MCS4-24',Strecken:'Fuji Speedway, Suzuka, Okayama, Sugo, Autopolis, Motegi',Hinweis:'Wichtigste japanische Nachwuchsserie im Rahmen der Super GT',Link:'https://fiaf4.jp/'},
 
-        </aside>
+  // China
+  {Serie:'China Touring Car Championship (CTCC)',Region:'China',Kategorie:'GT & Tourenwagen',Fahrzeuge:'TCR, NGCC, Super Production',Strecken:'Shanghai, Zhuzhou, Ningbo, Shaoxing, Chengdu, Macau',Hinweis:'Traditionsreichste nationale Tourenwagen-Meisterschaft Chinas',Link:'http://www.ctcc.com.cn/en/'},
+  {Serie:'TCR China Championship',Region:'China',Kategorie:'GT & Tourenwagen',Fahrzeuge:'TCR-Tourenwagen',Strecken:'Shanghai, Zhuzhou, Ningbo, Shaoxing, Macau',Hinweis:'Offizielle chinesische TCR-Serie, oft gemeinsam mit der CTCC',Link:'https://www.tcrchina.com'},
+  {Serie:'China GT Championship',Region:'China',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3, GT4, GTC',Strecken:'Shanghai, Ningbo, Zhuhai, Tianjin, Chengdu',Hinweis:'Nationale chinesische GT-Meisterschaft',Link:'https://en.cgt.top/'},
+  {Serie:'F4 Chinese Championship',Region:'China',Kategorie:'Formelsport',Fahrzeuge:'Mygale M21-F4',Strecken:'Shanghai, Ningbo, Zhuhai, Chengdu, Macau',Hinweis:'FIA-zertifizierte chinesische Formel-4-Meisterschaft',Link:'https://www.fiaf4.com.cn'},
 
+  // Asien / Südostasien
+  {Serie:'GT World Challenge Asia',Region:'Asien / Südostasien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3, GT4',Strecken:'Sepang, Mandalika, Fuji Speedway, Okayama, Peking (Stadtkurs), Shanghai',Hinweis:'Führende panasiatische SRO-GT-Meisterschaft',Link:'https://www.gt-world-challenge-asia.com'},
+  {Serie:'TCR Asia Series',Region:'Asien / Südostasien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'TCR-Tourenwagen',Strecken:'Sepang, Buriram, Shanghai, Zhuzhou, Macau',Hinweis:'Asiatische Tourenwagen-Serie nach TCR-Reglement',Link:'https://www.tcr-series.com'},
+  {Serie:'Thailand Super Series (TSS)',Region:'Asien / Südostasien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT3, GTM, GT4, Super Touring, Pickup',Strecken:'Bangsaen (Stadtkurs), Chang International Circuit (Buriram), Sepang',Hinweis:'Größte Motorsportserie Südostasiens',Link:'https://www.thailandsuperseries.net/'},
+  {Serie:'Malaysia Championship Series (MCS)',Region:'Asien / Südostasien',Kategorie:'GT & Tourenwagen',Fahrzeuge:'Touring Production, M-Production, SP',Strecken:'Sepang International Circuit',Hinweis:'Nationale malaysische Rundstrecken-Meisterschaft in Sepang',Link:'https://www.sepangcircuit.com'},
 
-        <!-- MITTLERE SPALTE: DYNAMISCHE ERGEBNISSE -->
-        <main class="main-content">
-            <div class="car-grid" id="car-container">
-                <!-- Deine app.js befüllt diesen Bereich automatisch mit den Fahrzeugen -->
-            </div>
-        </main>
+  // Nordamerika (inkl. WRL & Clubsport)
+  {Serie:'World Racing League (WRL)',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'GT, Touring, Serienwagen (4 Klassen nach Leistungsgewicht)',Strecken:'COTA, Sebring, Road America, Watkins Glen, Thunderhill',Hinweis:'Professionell organisierte 8- bis 25-Stunden-Amateur-Langstrecke',Link:'https://www.racewrl.com/'},
+  {Serie:'American Endurance Racing (AER)',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'GT4, Cup, TCR, Serienwagen',Strecken:'Watkins Glen, Road America, Sebring, VIR, Mid-Ohio',Hinweis:'Meist 2 × 8h-Rennen pro Wochenende, Einstufung nach Qualifying-Zeit',Link:'https://www.americanenduranceracing.com'},
+  {Serie:'ChampCar Endurance Series',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'Seriennahe Tourenwagen (VPI-Index)',Strecken:'Daytona, Watkins Glen, Road America, Laguna Seca, Sebring',Hinweis:'Budget-Langstreckenserie mit Vehicle Performance Index (VPI)',Link:'https://champcar.org'},
+  {Serie:'Lucky Dog Racing League',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'Tourenwagen & GT (Rundenzeit-Klassen)',Strecken:'Laguna Seca, Sonoma, Barber, Portland',Hinweis:'7- bis 24-Stunden-Breitensport-Langstrecke ohne klassische Lizenzpflicht',Link:'https://www.racelucky.com/'},
+  {Serie:'24 Hours of Lemons',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'Budget-Fahrzeuge (max. $500 Basiswert)',Strecken:'Sonoma, Road America, Road Atlanta, Mid-Ohio',Hinweis:'Kult-Budget-Langstreckenserie mit Fokus auf Spaß & Kreativität',Link:'https://24hoursoflemons.com'},
+  {Serie:'SCCA Majors / Hoosier Super Tour',Region:'Nordamerika',Kategorie:'Markenpokal',Fahrzeuge:'Spec Miata, Spec Racer Ford, Formel & GT',Strecken:'Road America, Watkins Glen, VIR, Mid-Ohio, Sebring',Hinweis:'Großer Clubsport-Dachverband mit zahlreichen Marken- & Einsteigerklassen',Link:'https://www.scca.com'},
+  {Serie:'NASA Club Racing & TREC',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'Spec E30, Spec3, 944 Spec, American Iron',Strecken:'Thunderhill (25h), Laguna Seca, Sonoma, COTA',Hinweis:'18 Amateur-Serien plus TREC-Langstrecke & 25h Thunderhill',Link:'https://nasaproracing.com'},
+  {Serie:'IMSA WeatherTech SportsCar Championship',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'GTP (LMDh), LMP2, GTD Pro, GTD',Strecken:'Daytona, Sebring, Long Beach, Laguna Seca, Watkins Glen, Road America, Road Atlanta',Hinweis:'Führende nordamerikanische Sportwagen- & Langstreckenserie',Link:'https://www.imsa.com'},
+  {Serie:'IMSA Michelin Pilot Challenge',Region:'Nordamerika',Kategorie:'GT & Tourenwagen',Fahrzeuge:'GT4, TCR',Strecken:'Daytona, Sebring, Laguna Seca, Watkins Glen, Road America, Road Atlanta',Hinweis:'IMSA-Unterbau-Serie mit 2- bis 4-Stunden-Rennen',Link:'https://www.imsa.com/imsa-michelin-pilot-challenge'},
+  {Serie:'IMSA VP Racing Sportscar Challenge',Region:'Nordamerika',Kategorie:'LMP & GT',Fahrzeuge:'LMP3, GT4',Strecken:'Daytona, Sebring, Laguna Seca, Watkins Glen, Road America, Road Atlanta',Hinweis:'IMSA-Unterbau-Serie mit 2 Stunden-Rennen',Link:'https://www.imsa.com/imsa-vp-racing-sportscar-challenge'},
+  {Serie:'Porsche Endurance Challenge North America',Region:'Nordamerika',Kategorie:'Langstrecke',Fahrzeuge:'Porsche 911 GT3 Cup (992 / 991), Cayman (Pro-Am / Am)',Strecken:'Sebring, Sonoma, Road America, Road Atlanta',Hinweis:'Porsche-Markenpokal für Langstrecke, 100-Minuten- bis 4-Stunden-Rennen mit Boxenstopps und Fahrerwechsel, Rahmenprogramm der Porsche Sprint Challenge',Link:'https://racing.porsche.com/en-US/series/endurance-challenge-north-america'},
 
-        <!-- RECHTE SPALTE: RENNKALENDER (RENNEN 1-6) -->
-        <aside class="right-sidebar">
-            <div class="schedule-title">Rennkalender</div>
-            
-            <div class="rounds-list">
-                <!-- RENNEN 1 -->
-                <div class="round-card active">
-                    <div class="track-layout-mini">
-                        <img src="https://r3eassets.com" alt="Rennen 1">
-                    </div>
-                    <div class="round-info">
-                        <span class="round-number">RENNEN 1</span>
-                        <span class="track-name">Wird geladen...</span>
-                    </div>
-                </div>
+  // Europa (Markenpokal)
+  {Serie:'Renault Clio Cup Series 2024',Region:'Europa (Markenpokal)',Kategorie:'Markenpokal',Fahrzeuge:'Renault Clio R.S. V (Clio Cup)',Strecken:'Nogaro, Portimão (Algarve), Hockenheimring, Misano, Spa-Francorchamps, Magny-Cours, Barcelona-Catalunya, Circuit Paul Ricard, Monza',Hinweis:'9 Veranstaltungen mit 18 Rennen, gewertet als Clio Cup Europe plus Regionalcups France, España, Italia und Mid-Europe',Link:'https://www.cliocup.fr'},
 
-                <!-- RENNEN 2 -->
-                <div class="round-card">
-                    <div class="track-layout-mini">
-                        <img src="https://r3eassets.com" alt="Rennen 2">
-                    </div>
-                    <div class="round-info">
-                        <span class="round-number">RENNEN 2</span>
-                        <span class="track-name">Wird geladen...</span>
-                    </div>
-                </div>
+  // International
+  {Serie:'FIA World Endurance Championship (FIA WEC)',Region:'International',Kategorie:'International',Fahrzeuge:'Hypercar, LMGT3',Strecken:'Lusail, Imola, Spa-Francorchamps, Le Mans (24h), Interlagos, COTA, Fuji, Bahrain',Hinweis:'Langstrecken-Weltmeisterschaft inkl. 24h Le Mans',Link:'https://www.fiawec.com'},
+  {Serie:'European Le Mans Series (ELMS)',Region:'International',Kategorie:'International',Fahrzeuge:'LMP2, LMP3, LMGT3',Strecken:'Barcelona-Catalunya, Le Castellet (Paul Ricard), Imola, Spa-Francorchamps, Mugello, Portimão',Hinweis:'Kontinentale Langstreckenserie mit 4-Stunden-Rennen',Link:'https://www.europeanlemansseries.com'},
+  {Serie:'24H Series (Creventic)',Region:'International',Kategorie:'International',Fahrzeuge:'GT3, GT4, TCR, GTX, Cup',Strecken:'Dubai, Mugello, Spa-Francorchamps, Misano, Barcelona-Catalunya, Paul Ricard',Hinweis:'Internationale 12- bis 24-Stunden-Langstreckenserie',Link:'https://www.24hseries.com'},
+  {Serie:'GT World Challenge Europe (SRO)',Region:'International',Kategorie:'International',Fahrzeuge:'GT3',Strecken:'Paul Ricard, Brands Hatch, Monza, Spa-Francorchamps (24h), Misano, Nürburgring, Barcelona-Catalunya',Hinweis:'Führende europäische GT3-Serie (Endurance & Sprint Cup)',Link:'https://www.gt-world-challenge-europe.com'},
+  {Serie:'Intercontinental GT Challenge (IGTC)',Region:'International',Kategorie:'International',Fahrzeuge:'GT3',Strecken:'Bathurst, Nürburgring, Spa-Francorchamps, Suzuka, Indianapolis',Hinweis:'Weltweite SRO-GT3-Meisterschaft',Link:'https://www.intercontinentalgtchallenge.com'},
+  {Serie:'GT4 European Series',Region:'International',Kategorie:'International',Fahrzeuge:'GT4',Strecken:'Paul Ricard, Monza, Spa-Francorchamps, Misano, Nürburgring, Barcelona-Catalunya',Hinweis:'Kontinentale SRO-Serie ausschließlich für GT4-Fahrzeuge',Link:'https://european.gt4series.com'},
+  {Serie:'International GT Open',Region:'International',Kategorie:'International',Fahrzeuge:'GT3',Strecken:'Portimão, Hockenheimring, Spa-Francorchamps, Hungaroring, Red Bull Ring, Barcelona-Catalunya, Monza',Hinweis:'Europäische GT3-Pro-Am- und Am-Serie',Link:'https://www.gtopen.net'},
+  {Serie:'FIA TCR World Tour',Region:'International',Kategorie:'International',Fahrzeuge:'TCR-Tourenwagen',Strecken:'Valencia, Monza, Vila Real, Inje Speedium, Zhuzhou, Macau',Hinweis:'Weltweite Spitzenserie nach TCR-Reglement',Link:'https://www.fiatcrworldtour.com'},
+  {Serie:'Porsche Mobil 1 Supercup',Region:'International',Kategorie:'International',Fahrzeuge:'Porsche 911 GT3 Cup',Strecken:'Imola, Monaco, Barcelona-Catalunya, Red Bull Ring, Silverstone, Hungaroring, Spa-Francorchamps, Monza',Hinweis:'Internationaler Markenpokal im Rahmenprogramm der Formel 1',Link:'https://www.porsche.com/supercup'},
+  {Serie:'FIA Lurani Trophy',Region:'International',Kategorie:'Historisch',Fahrzeuge:'Historische Formel Junior (1958–1963)',Strecken:'Hockenheimring, Nürburgring, Mugello, Misano',Hinweis:'FIA-Trophäe für Formel-Junior-Rennwagen, 2026 mit Läufen in Deutschland, Frankreich, Italien und Portugal, u. a. im Rahmen von Hockenheim Historic und Nürburgring Classic',Link:'https://formulajunior.com/event/lurani-trophy'},
+  {Serie:'FIA Formula 1 World Championship',Region:'International',Kategorie:'International',Fahrzeuge:'Formel 1',Strecken:'Melbourne, Shanghai, Suzuka, Bahrain, Jeddah, Miami, Imola, Monaco, Montreal, Barcelona-Catalunya, Red Bull Ring, Silverstone, Spa-Francorchamps, Hungaroring, Zandvoort, Monza, Baku, Singapur, COTA, Mexiko-Stadt, Interlagos, Las Vegas, Lusail, Yas Marina',Hinweis:'Königsklasse des Formelsports',Link:'https://www.formula1.com'},
+  {Serie:'FIA Formula 2 & Formula 3',Region:'International',Kategorie:'International',Fahrzeuge:'Formel 2 / Formel 3',Strecken:'Melbourne, Bahrain, Imola, Monaco, Barcelona-Catalunya, Red Bull Ring, Silverstone, Spa-Francorchamps, Hungaroring, Monza',Hinweis:'Direkte internationale Nachwuchsserien im F1-Rahmenprogramm',Link:'https://www.fiaformula2.com'},
+];
 
-                <!-- RENNEN 3 -->
-                <div class="round-card">
-                    <div class="track-layout-mini">
-                        <img src="https://r3eassets.com" alt="Rennen 3">
-                    </div>
-                    <div class="round-info">
-                        <span class="round-number">RENNEN 3</span>
-                        <span class="track-name">Wird geladen...</span>
-                    </div>
-                </div>
+const R3E_DATA=[
+  {Bereich:'Competitions',Beschreibung:'Aktuelle offizielle Zeitfahren, Ranglisten und Spezial-Events von KW Studios.',Link:'https://game.raceroom.com/competitions/'},
+  {Bereich:'News',Beschreibung:'Offizielle Neuigkeiten, Updates, Patchnotes und Ankündigungen zu RaceRoom.',Link:'https://game.raceroom.com/news/'},
+  {Bereich:'Leaderboards',Beschreibung:'Globale Bestenlisten für alle Fahrzeugklassen und Strecken.',Link:'https://game.raceroom.com/leaderboard/'},
+  {Bereich:'Store',Beschreibung:'Offizieller RaceRoom Store für Fahrzeuge, Strecken, Pakete und vRP.',Link:'https://game.raceroom.com/store/'}
+];
 
-                <!-- RENNEN 4 -->
-                <div class="round-card">
-                    <div class="track-layout-mini">
-                        <img src="https://r3eassets.com" alt="Rennen 4">
-                    </div>
-                    <div class="round-info">
-                        <span class="round-number">RENNEN 4</span>
-                        <span class="track-name">Wird geladen...</span>
-                    </div>
-                </div>
+const REGION_FLAGS={
+  'Benelux':['nl','be','lu'],
+  'Großbritannien':['gb'],
+  'Frankreich':['fr'],
+  'Spanien & Portugal':['es','pt'],
+  'Deutschland':['de'],
+  'Österreich':['at'],
+  'Zentraleuropa (FIA CEZ)':['at','cz','sk','hu'],
+  'Japan':['jp'],
+  'China':['cn'],
+  'Asien / Südostasien':['my','th','id'],
+  'Nordamerika':['us'],
+  'Europa (Markenpokal)':['eu']
+};
+function flagsHTML(region){
+  const f=REGION_FLAGS[region];
+  if(!f)return '<span class="globe" title="International">🌍</span>';
+  return f.map(cc=>`<img class="flag" src="https://flagcdn.com/w40/${cc}.png" srcset="https://flagcdn.com/w80/${cc}.png 2x" alt="${cc.toUpperCase()}" loading="lazy" onerror="this.style.display='none'">`).join('');
+}
+function seriesLogo(r){
+  let host='';
+  try{host=new URL(r.Link).hostname}catch(e){}
+  const src=r._logo||(host?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128`:'');
+  const ini=esc(String(r.Serie).split(/[\s(\/]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase());
+  const badge=`<span class="slogo ini">${ini}</span>`;
+  return src?`<img class="slogo" src="${esc(src)}" alt="" data-i="${ini}" loading="lazy" onerror="iniBadge(this)">`:badge;
+}
+function iniBadge(el){
+  const b=document.createElement('span');
+  b.className=(el.className||'slogo')+' ini';
+  b.textContent=el.dataset.i||'';
+  el.replaceWith(b);
+}
+function bigLogo(r){
+  let host='';
+  try{host=new URL(r.Link).hostname}catch(e){}
+  const src=r._logo||(host?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=256`:'');
+  const ini=esc(String(r.Serie).split(/[\s(\/]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase());
+  return src?`<img class="biglogo" src="${esc(src)}" alt="${esc(r.Serie)}" data-i="${ini}"${r._logoBg?` style="background:${esc(r._logoBg)}"`:''} referrerpolicy="no-referrer" loading="lazy" onerror="iniBadge(this)">`:`<span class="biglogo ini">${ini}</span>`;
+}
+function seriesDetail(r){
+  const label=String(r.Link).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+  const item=(t,v)=>v?`<div><div class="dl">${t}</div><div>${esc(v)}</div></div>`:'';
+  return `<div class="dgrid">${item('Fahrzeuge',r.Fahrzeuge)}${item('Strecken',r.Strecken)}${item('Hinweis',r.Hinweis)}<div><div class="dl">Link</div><div><a href="${esc(r.Link)}" target="_blank" rel="noopener">${esc(label)}</a></div></div></div>`;
+}
+function initTabs(){
+  $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
+  $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;sortKey=null;Object.keys(F).forEach(k=>F[k]='');render();}};
+}
 
-                <!-- RENNEN 5 -->
-                <div class="round-card">
-                    <div class="track-layout-mini">
-                        <img src="https://r3eassets.com" alt="Rennen 5">
-                    </div>
-                    <div class="round-info">
-                        <span class="round-number">RENNEN 5</span>
-                        <span class="track-name">Wird geladen...</span>
-                    </div>
-                </div>
+async function load(){
+  initTabs();
+  render();
+  try{const r=await fetch(SRC);if(!r.ok)throw 0;start(await r.json());}
+  catch(e){$('status').textContent='Online-Laden nicht möglich – bitte r3e-data.json über den Button wählen (Rennserien & R3E sind verfügbar).';}
+}
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{try{start(JSON.parse(r.result))}catch(x){$('status').textContent='Datei ungültig.'}};
+  r.readAsText(f);
+};
+function start(d){
+  D=d;
+  $('status').textContent=Object.keys(D.cars).length+' Autos · '+Object.keys(D.tracks).length+' Strecken · '+Object.keys(D.classes).length+' Klassen · '+Object.keys(D.manufacturers).length+' Hersteller · '+SERIES.length+' Rennserien';
+  render();
+}
+const manName=id=>(D.manufacturers[id]||{}).Name||id;
+const clsName=id=>(D.classes[id]||{}).Name||id;
 
-                <!-- RENNEN 6 -->
-                <div class="round-card">
-                    <div class="track-layout-mini">
-                        <img src="https://r3eassets.com" alt="Rennen 6">
-                    </div>
-                    <div class="round-info">
-                        <span class="round-number">RENNEN 6</span>
-                        <span class="track-name">Wird geladen...</span>
-                    </div>
-                </div>
+const IMG=id=>`https://game.raceroom.com/store/image_redirect?id=${id}&size=full`;
+const carImg=c=>{
+  const l=(c.liveries||[])[0];
+  const lid=l&&typeof l==='object'?(l.Id||l.id||''):(l||'');
+  const iid=lid||c.Id;
+  return iid?IMG(iid):'';
+};
+const byName=(a,b)=>String(a.name).localeCompare(String(b.name),'de',{numeric:true});
+function tileHTML(o){
+  return `
+      <div class="livery-card class-card" ${o.attr||''}>
+        <div class="livery-img-wrap">
+          ${o.bg?`<img class="bg" src="${esc(o.bg)}" alt="" loading="lazy">`:''}
+          <img class="logo" src="${esc(o.logo)}" alt="${esc(o.name)}" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="livery-meta">
+          <div class="livery-title" title="${esc(o.name)}">${esc(o.name)}</div>
+          <div class="livery-sub">${esc(o.sub)}</div>
+        </div>
+      </div>`;
+}
 
-            </div>
-        </aside>
-    </div>
+function rows(){
+  if(tab==='series')return SERIES;
+  if(tab==='r3e')return R3E_DATA;
+  if(!D)return[];
+  if(tab==='cars')return Object.values(D.cars).map(c=>{
+    const liveryItems = (c.liveries || []).map((l, idx) => {
+      const isObj = typeof l === 'object' && l !== null;
+      const liveryId = isObj ? (l.Id || l.id || '') : l;
+      const liveryName = isObj ? (l.Name || l.name || '') : '';
+      return liveryId ? {
+        id: liveryId,
+        name: liveryName || `Livery #${idx + 1}`,
+        url: `https://game.raceroom.com/store/image_redirect?id=${liveryId}&size=full`
+      } : null;
+    }).filter(Boolean);
 
-    <!-- JAVASCRIPT BLOCK -->
-    <script src="app.js"></script>
+    const man = manName(c.CarManufacturer);
+    return{
+      Auto: c.Name,
+      Bild: liveryItems.map(x => x.url).join('|'),
+      Marke: c.CarManufacturer ? `https://game.raceroom.com/store/image_redirect?id=${c.CarManufacturer}|${c.BrandName || man}` : (c.BrandName || ''),
+      Hersteller: man,
+      Klasse: clsName(c.Class),
+      Liveries: liveryItems.length,
+      Id: c.Id,
+      _liveryItems: liveryItems
+    };
+  });
+  if(tab==='tracks')return Object.values(D.tracks).map(t=>{
+    const layoutItems = (t.layouts || []).map((l, idx) => ({
+      id: l.Id,
+      name: l.Name || `Layout #${idx + 1}`,
+      maxVehicles: l.MaxNumberOfVehicles ?? '',
+      url: l.Id ? `https://game.raceroom.com/store/image_redirect?id=${l.Id}&size=full` : ''
+    }));
+    const trackUrl = t.Id ? `https://game.raceroom.com/store/image_redirect?id=${t.Id}&size=full` : '';
+    return {
+      Ort: t.Name,
+      Bild: trackUrl,
+      Layouts: layoutItems.length,
+      Id: t.Id,
+      _layoutItems: layoutItems
+    };
+  });
+  if(tab==='classes')return Object.values(D.classes).map(k=>{
+    const cs=Object.values(D.cars).filter(c=>c.Class==k.Id);
+    const carItems=cs.map(c=>{
+      const l=(c.liveries||[])[0];
+      const lid=l&&typeof l==='object'?(l.Id||l.id||''):(l||'');
+      const iid=lid||c.Id;
+      return{id:c.Id,name:c.Name,url:iid?`https://game.raceroom.com/store/image_redirect?id=${iid}&size=full`:''};
+    }).sort((a,b)=>String(a.name).localeCompare(String(b.name),'de',{numeric:true}));
+    const bg=(carItems.find(x=>x.url)||{}).url||'';
+    return{
+      _cars:carItems,
+      _bg:bg,
+      Logo:`https://game.raceroom.com/store/image_redirect?id=${k.Id}|${k.Name}`,
+      Klasse:k.Name,
+      'Performance Index':k.ClassPerformanceIndex??k.PerformanceIndex??'',
+      'Anzahl Autos':cs.length,
+      Autos:cs.map(c=>c.Name).sort().join(', '),
+      Id:k.Id
+    };
+  });
+  return Object.values(D.manufacturers).map(m=>{
+    const cs=Object.values(D.cars).filter(c=>c.CarManufacturer==m.Id);
+    const byClass={};
+    cs.forEach(c=>{(byClass[c.Class]=byClass[c.Class]||[]).push({name:c.Name,url:carImg(c)});});
+    const classItems=Object.entries(byClass).map(([cid,arr])=>{
+      arr.sort(byName);
+      const k=D.classes[cid]||{};
+      return{
+        id:cid,
+        name:k.Name||cid,
+        pi:k.ClassPerformanceIndex??k.PerformanceIndex??'',
+        count:arr.length,
+        logo:IMG(cid),
+        bg:(arr.find(x=>x.url)||{}).url||''
+      };
+    }).sort(byName);
+    const bg=([...cs].sort((a,b)=>String(a.Name).localeCompare(String(b.Name),'de',{numeric:true})).map(carImg).find(Boolean))||'';
+    return{
+      _classes:classItems,
+      _bg:bg,
+      Logo:`${IMG(m.Id).replace('&size=full','')}|${m.Name}`,
+      Hersteller:m.Name,
+      'Anzahl Autos':cs.length,
+      Klassen:classItems.map(x=>x.name).join(', '),
+      Id:m.Id
+    };
+  });
+}
+function opts(list,cur,label){
+  const u=[...new Set(list)].sort((a,b)=>String(a).localeCompare(String(b),'de'));
+  return `<select data-f="${label.k}"><option value="">${label.t}</option>`+u.map(x=>`<option ${x==cur?'selected':''}>${esc(x)}</option>`).join('')+'</select>';
+}
+function buildFilters(all){
+  let h=`<input type="search" placeholder="Suchen …" data-f="q" value="${esc(F.q)}">`;
+  if(tab==='cars'){
+    const availForMan = all.filter(r=>(!F.cls||r.Klasse===F.cls));
+    const availForCls = all.filter(r=>(!F.man||r.Hersteller===F.man));
+    const availForCar = all.filter(r=>(!F.man||r.Hersteller===F.man)&&(!F.cls||r.Klasse===F.cls));
+    if(F.car && !availForCar.some(r=>r.Auto===F.car)) F.car='';
+    h+=opts(availForMan.map(r=>r.Hersteller),F.man,{k:'man',t:'Alle Hersteller'})
+      +opts(availForCls.map(r=>r.Klasse),F.cls,{k:'cls',t:'Alle Klassen'})
+      +opts(availForCar.map(r=>r.Auto),F.car,{k:'car',t:'Alle Fahrzeuge'});
+  }
+  if(tab==='manufacturers')h+=opts(all.map(r=>r.Hersteller),F.man,{k:'man',t:'Alle Hersteller'});
+  if(tab==='classes')h+=opts(all.map(r=>r.Klasse),F.cls,{k:'cls',t:'Alle Klassen'});
+  if(tab==='tracks')h+=opts(all.map(r=>r.Ort),F.trk,{k:'trk',t:'Alle Orte'});
+  if(tab==='series')h+=opts(all.map(r=>r.Region),F.reg,{k:'reg',t:'Alle Länder'})+opts(all.map(r=>r.Kategorie),F.cat,{k:'cat',t:'Alle Kategorien'})+opts(all.map(r=>r.Serie),F.ser,{k:'ser',t:'Alle Serien'});
+  h+=`<button class="btn" type="button" id="resetFilters">Filter zurücksetzen</button>`;
+  $('filters').innerHTML=h;
+  $('resetFilters').onclick=()=>{
+    Object.keys(F).forEach(k=>F[k]='');
+    render();
+  };
+}
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const all=rows();
+  buildFilters(all);
+  $('filters').oninput=e=>{
+    if(e.target.dataset.f==='q'){F.q=e.target.value;draw(all);}
+  };
+  $('filters').onchange=e=>{
+    const k=e.target.dataset.f;
+    if(k && k!=='q'){
+      F[k]=e.target.value;
+      if(tab==='cars' && (k==='man' || k==='cls')) buildFilters(all);
+      draw(all);
+    }
+  };
+  draw(all);
+}
+function cell(c,v){
+  if(c==='Bild' && v){
+    const firstUrl = String(v).split('|')[0];
+    const isTrack = tab==='tracks';
+    const style = isTrack
+      ? 'height:38px;width:68px;object-fit:cover;border-radius:4px;display:block;'
+      : 'max-height:30px;max-width:70px;object-fit:contain;border-radius:4px;display:block;';
+    return `<td><img src="${esc(firstUrl)}" alt="Vorschau" style="${style}"></td>`;
+  }
+  if((c==='Marke'||c==='Logo') && String(v).startsWith('http')){
+    const [url, name=''] = v.split('|');
+    return `<td><img src="${esc(url)}" alt="${esc(name)}" title="${esc(name)}" style="max-height:26px;max-width:60px;object-fit:contain;display:block;" onerror="this.replaceWith(document.createTextNode(this.alt))"></td>`;
+  }
+  if(c==='Link'&&/^https?:\/\//.test(v)){
+    const label=v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+    return `<td><a href="${esc(v)}" target="_blank" rel="noopener">${esc(label)}</a></td>`;
+  }
+  return `<td>${esc(v)}</td>`;
+}
+function draw(all){
+  const q=F.q.toLowerCase();
+  view=all.filter(r=>(!F.man||r.Hersteller===F.man)&&(!F.cls||r.Klasse===F.cls)&&(!F.car||r.Auto===F.car)&&(!F.trk||r.Ort===F.trk)&&(!F.reg||r.Region===F.reg)&&(!F.cat||r.Kategorie===F.cat)&&(!F.ser||r.Serie===F.ser)&&(!q||Object.entries(r).filter(([k])=>!k.startsWith('_')).map(([,v])=>v).join(' ').toLowerCase().includes(q)));
+  cols=Object.keys(all[0]||{}).filter(k=>!k.startsWith('_'));
+  if(sortKey)view.sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'de',{numeric:true}))*sortDir});
+  $('thead').innerHTML='<tr>'+cols.map(c=>`<th data-c="${esc(c)}">${esc(c)}${sortKey===c?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+  $('thead').onclick=e=>{const c=e.target.dataset.c;if(!c)return;sortDir=sortKey===c?-sortDir:1;sortKey=c;draw(all);};
+  $('tbody').innerHTML=view.map(r=>{
+    const attr = tab==='cars' ? ` class="clickable" data-car="${esc(r.Auto)}"`
+               : tab==='tracks' ? ` class="clickable" data-trk="${esc(r.Ort)}"` : '';
+    return `<tr${attr}>`+cols.map(c=>cell(c,r[c])).join('')+'</tr>';
+  }).join('');
+
+  if(tab==='cars' || tab==='tracks'){
+    $('tbody').onclick=e=>{
+      if(e.target.closest('a'))return;
+      if(tab==='cars'){
+        const tr=e.target.closest('tr[data-car]');
+        if(!tr)return;
+        F.car=F.car===tr.dataset.car?'':tr.dataset.car;
+      } else {
+        const tr=e.target.closest('tr[data-trk]');
+        if(!tr)return;
+        F.trk=F.trk===tr.dataset.trk?'':tr.dataset.trk;
+      }
+      buildFilters(all);
+      draw(all);
+    };
+  } else {
+    $('tbody').onclick=null;
+  }
+  $('count').textContent=view.length+' Einträge';
+
+  // Strecken: Kachelansicht statt Tabelle
+  const tw=$('tblwrap'), tg=$('trackgrid');
+  if(tab==='classes'){
+    tw.style.display='none';
+    const list=[...view].sort((a,b)=>String(a.Klasse).localeCompare(String(b.Klasse),'de',{numeric:true}));
+    tg.innerHTML='<div class="livery-grid">'+list.map(r=>`
+      <div class="livery-card class-card" data-cls="${esc(r.Klasse)}">
+        <div class="livery-img-wrap">
+          ${r._bg?`<img class="bg" src="${esc(r._bg)}" alt="" loading="lazy">`:''}
+          <img class="logo" src="${esc(r.Logo.split('|')[0])}" alt="${esc(r.Klasse)}" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="livery-meta">
+          <div class="livery-title" title="${esc(r.Klasse)}">${esc(r.Klasse)}</div>
+          <div class="livery-sub">ID ${esc(r.Id)}${r['Performance Index']!==''?` · Performance Index ${esc(r['Performance Index'])}`:''}</div>
+        </div>
+      </div>`).join('')+'</div>';
+    tg.onclick=e=>{
+      const c=e.target.closest('.class-card');
+      if(!c)return;
+      F.cls=F.cls===c.dataset.cls?'':c.dataset.cls;
+      buildFilters(all);
+      draw(all);
+    };
+  } else if(tab==='manufacturers'){
+    tw.style.display='none';
+    const list=[...view].sort((a,b)=>String(a.Hersteller).localeCompare(String(b.Hersteller),'de',{numeric:true}));
+    tg.innerHTML='<div class="livery-grid">'+list.map(r=>tileHTML({
+      attr:`data-man="${esc(r.Hersteller)}"`,
+      bg:r._bg,
+      logo:r.Logo.split('|')[0],
+      name:r.Hersteller,
+      sub:`ID ${r.Id} · ${r['Anzahl Autos']} ${r['Anzahl Autos']===1?'Auto':'Autos'} · ${r._classes.length} ${r._classes.length===1?'Klasse':'Klassen'}`
+    })).join('')+'</div>';
+    tg.onclick=e=>{
+      const c=e.target.closest('.class-card');
+      if(!c)return;
+      F.man=F.man===c.dataset.man?'':c.dataset.man;
+      buildFilters(all);
+      draw(all);
+    };
+  } else if(tab==='series'){
+    tw.style.display='none';
+    tg.innerHTML='<div class="livery-grid">'+view.map(r=>`
+      <div class="livery-card series-card" data-ser="${esc(r.Serie)}">
+        <div class="livery-img-wrap">
+          <div class="flags">${flagsHTML(r.Region)}</div>
+          ${bigLogo(r)}
+        </div>
+        <div class="livery-meta">
+          <div class="livery-title" title="${esc(r.Serie)}">${esc(r.Serie)}</div>
+          <div class="livery-sub">${esc(r.Region)} · ${esc(r.Kategorie)}</div>
+        </div>
+      </div>`).join('')+'</div>';
+    tg.onclick=e=>{
+      const c=e.target.closest('.series-card');
+      if(!c)return;
+      F.ser=F.ser===c.dataset.ser?'':c.dataset.ser;
+      buildFilters(all);
+      draw(all);
+    };
+  } else if(tab==='tracks'){
+    tw.style.display='none';
+    const list=[...view].sort((a,b)=>String(a.Ort).localeCompare(String(b.Ort),'de',{numeric:true}));
+    tg.innerHTML='<div class="livery-grid">'+list.map(r=>`
+      <div class="livery-card track-card" data-trk="${esc(r.Ort)}">
+        <div class="livery-img-wrap">
+          ${r.Bild?`<img src="${esc(r.Bild)}" alt="${esc(r.Ort)}" loading="lazy">`:''}
+        </div>
+        <div class="livery-meta">
+          <div class="livery-title" title="${esc(r.Ort)}">${esc(r.Ort)}</div>
+          <div class="livery-sub">Index ${esc(r.Id)} · ${r.Layouts} ${r.Layouts===1?'Layout':'Layouts'}</div>
+        </div>
+      </div>`).join('')+'</div>';
+    tg.onclick=e=>{
+      const c=e.target.closest('.track-card');
+      if(!c)return;
+      F.trk=F.trk===c.dataset.trk?'':c.dataset.trk;
+      buildFilters(all);
+      draw(all);
+    };
+  } else {
+    tw.style.display='';
+    tg.innerHTML='';
+    tg.onclick=null;
+  }
+
+  if(tab==='cars' && view.length===1 && view[0]._liveryItems && view[0]._liveryItems.length){
+    const car = view[0];
+    const cards = car._liveryItems.map(item => `
+      <div class="livery-card">
+        <div class="livery-img-wrap pad">
+          <img src="${esc(item.url)}" alt="${esc(item.name)}" loading="lazy">
+        </div>
+        <div class="livery-meta">
+          <div class="livery-title" title="${esc(item.name)}">${esc(item.name)}</div>
+          <div class="livery-sub">${esc(car.Klasse)} · ID ${esc(item.id)}</div>
+        </div>
+      </div>
+    `).join('');
+    $('gallery').innerHTML = `
+      <div class="livery-gallery">
+        <h2>Liveries für ${esc(car.Auto)} (${car._liveryItems.length})</h2>
+        <div class="livery-grid">${cards}</div>
+      </div>
+    `;
+  } else if(tab==='series' && view.length===1){
+    const r = view[0];
+    $('gallery').innerHTML = `
+      <div class="livery-gallery">
+        <h2>${esc(r.Serie)}</h2>
+        <div class="sdetail-box">${seriesDetail(r)}</div>
+      </div>
+    `;
+  } else if(tab==='manufacturers' && view.length===1 && view[0]._classes && view[0]._classes.length){
+    const m = view[0];
+    const cards = m._classes.map(k => tileHTML({
+      bg:k.bg,
+      logo:k.logo,
+      name:k.name,
+      sub:`ID ${k.id}${k.pi!==''?` · Performance Index ${k.pi}`:''} · ${k.count} ${k.count===1?'Auto':'Autos'}`
+    })).join('');
+    $('gallery').innerHTML = `
+      <div class="livery-gallery">
+        <h2>Klassen mit ${esc(m.Hersteller)} (${m._classes.length})</h2>
+        <div class="livery-grid">${cards}</div>
+      </div>
+    `;
+  } else if(tab==='classes' && view.length===1 && view[0]._cars && view[0]._cars.length){
+    const k = view[0];
+    const cards = k._cars.map(item => `
+      <div class="livery-card">
+        <div class="livery-img-wrap pad">
+          ${item.url?`<img src="${esc(item.url)}" alt="${esc(item.name)}" loading="lazy">`:''}
+        </div>
+        <div class="livery-meta">
+          <div class="livery-title" title="${esc(item.name)}">${esc(item.name)}</div>
+          <div class="livery-sub">ID ${esc(item.id)}</div>
+        </div>
+      </div>
+    `).join('');
+    $('gallery').innerHTML = `
+      <div class="livery-gallery">
+        <h2>Fahrzeuge in ${esc(k.Klasse)} (${k._cars.length})</h2>
+        <div class="livery-grid">${cards}</div>
+      </div>
+    `;
+  } else if(tab==='tracks' && view.length===1 && view[0]._layoutItems && view[0]._layoutItems.length){
+    const trk = view[0];
+    const cards = trk._layoutItems.map(item => `
+      <div class="livery-card">
+        <div class="livery-img-wrap square pad">
+          <img src="${esc(item.url)}" alt="${esc(item.name)}" loading="lazy">
+        </div>
+        <div class="livery-meta">
+          <div class="livery-title" title="${esc(item.name)}">${esc(item.name)}</div>
+          <div class="livery-sub">${item.maxVehicles ? `Max. ${esc(item.maxVehicles)} Fahrzeuge · ` : ''}Layout-ID ${esc(item.id)}</div>
+        </div>
+      </div>
+    `).join('');
+    $('gallery').innerHTML = `
+      <div class="livery-gallery">
+        <h2>Layouts für ${esc(trk.Ort)} (${trk._layoutItems.length})</h2>
+        <div class="livery-grid">${cards}</div>
+      </div>
+    `;
+  } else {
+    $('gallery').innerHTML = '';
+  }
+}
+$('csv').onclick=()=>{
+  if(!view.length)return;
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const clean=(c,v)=>(c==='Marke'||c==='Logo')&&String(v).includes('|')?v.split('|')[1]:v;
+  const t=[cols.map(q).join(';'),...view.map(r=>cols.map(c=>q(clean(c,r[c]))).join(';'))].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'}));
+  a.download='raceroom-'+tab+'.csv';a.click();
+};
+load();
+</script>
 </body>
 </html>
-
